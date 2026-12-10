@@ -639,14 +639,14 @@
       { id: 2, core: true, abbr: "LAN", full: "Local Area Network", alt: [], meaning: "建物内などの限られた範囲でコンピュータ同士を接続するネットワーク", note: "" },
       { id: 3, core: true, abbr: "OSI", full: "Open Systems Interconnection", alt: [], meaning: "開放型システム間相互接続（7階層モデル）", note: "Systems と複数形になる点に注意！" },
       { id: 4, core: true, abbr: "ITU", full: "International Telecommunication Union", alt: [], meaning: "情報通信に関する国際標準の策定などを行う国際機関", note: "Telecommunication は単数形" },
-      { id: 5, core: true, abbr: "ISDN", full: "Integrated Services Digital Network", alt: ["Integrated Service Digital Network"], meaning: "電話やFAX、データ通信などを統合化したディジタル通信網", note: "Service(s) は単数・複数どちらも許容" },
+      { id: 5, core: true, abbr: "ISDN", full: "Integrated Services Digital Network", alt: [], meaning: "電話やFAX、データ通信などを統合化したディジタル通信網", note: "Services と複数形の s が必須です！" },
       { id: 6, core: true, abbr: "ADSL", full: "Asymmetric Digital Subscriber Line", alt: [], meaning: "既存の電話回線を利用した非対称ディジタル加入者線", note: "Asymmetric（sが1つ、mが2つ）の綴り頻出！" },
       { id: 7, core: true, abbr: "CATV", full: "Cable Television", alt: [], meaning: "ケーブルを用いてテレビ放送やデータ通信を行うシステム", note: "" },
       { id: 8, core: true, abbr: "IP", full: "Internet Protocol", alt: [], meaning: "IPアドレスに基づいてパケットを宛先まで届ける第3層プロトコル", note: "" },
       { id: 9, core: true, abbr: "TCP", full: "Transmission Control Protocol", alt: [], meaning: "コネクションを確立してから通信する信頼性重視の第4層プロトコル", note: "Transmission（sが2つ）に注意" },
       { id: 10, core: true, abbr: "UDP", full: "User Datagram Protocol", alt: [], meaning: "コネクションを確立せず通信するリアルタイム性重視の第4層プロトコル", note: "" },
-      { id: 11, core: true, abbr: "DoS", full: "Denial of Service", alt: [], meaning: "サーバやネットワークに過剰な負荷をかけて妨害する攻撃", note: "" },
-      { id: 12, core: true, abbr: "DDoS", full: "Distributed Denial of Service", alt: [], meaning: "複数の踏み台から一斉に過剰な負荷をかける分散型サービス妨害攻撃", note: "" },
+      { id: 11, core: true, abbr: "DoS", full: "Denial of Service attack", alt: [], meaning: "サーバやネットワークに過剰な負荷をかけて妨害する攻撃", note: "最後の attack まで書いて正解になります！" },
+      { id: 12, core: true, abbr: "DDoS", full: "Distributed Denial of Service attack", alt: [], meaning: "複数の踏み台から一斉に過剰な負荷をかける分散型サービス妨害攻撃", note: "最後の attack まで書いて正解になります！" },
       { id: 13, core: true, abbr: "DNS", full: "Domain Name System", alt: [], meaning: "IPアドレスとドメイン名の対応を管理・変換する仕組み", note: "" },
       { id: 14, core: true, abbr: "DHCP", full: "Dynamic Host Configuration Protocol", alt: [], meaning: "ネットワークに接続する機器にIPアドレスなどを自動割り当てするプロトコル", note: "Configuration の綴りに注意" },
       { id: 15, core: true, abbr: "WWW", full: "World Wide Web", alt: [], meaning: "世界中のWebページをインターネット上で閲覧できる仕組み", note: "" },
@@ -852,7 +852,15 @@
         inputEl.classList.add('border-rose-500', 'bg-rose-50/40', 'dark:bg-rose-950/20');
         banner.className = 'p-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100 flex items-start gap-3';
         document.getElementById('feedbackIcon').textContent = '❌';
-        document.getElementById('feedbackTitle').textContent = '惜しい！スペルを確認しよう';
+
+        const normUser = normalizeAnswer(userRawText);
+        if (item.abbr === 'ISDN' && normUser === 'integrated service digital network') {
+          document.getElementById('feedbackTitle').textContent = '惜しい！Service に複数形の s（Services）が必要です';
+        } else if ((item.abbr === 'DoS' || item.abbr === 'DDoS') && normUser === normalizeAnswer(item.full.replace(/\s+attack$/i, ''))) {
+          document.getElementById('feedbackTitle').textContent = '惜しい！最後に attack まで書く必要があります';
+        } else {
+          document.getElementById('feedbackTitle').textContent = '惜しい！スペルを確認しよう';
+        }
 
         const { userHtml, targetHtml } = buildCharDiff(userRawText, item.full);
         document.getElementById('userDiffHtml').innerHTML = userHtml;
