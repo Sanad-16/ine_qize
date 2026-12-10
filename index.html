@@ -138,10 +138,10 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 text-xs font-bold">最優先・基本</span>
-                <span class="text-xs font-mono font-bold text-slate-400">全 25 問</span>
+                <span class="text-xs font-mono font-bold text-slate-400">全 21 問</span>
               </div>
-              <h3 class="text-base sm:text-lg font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400">重要単語（ノート＋過去問頻出25語）</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">LTE, LAN, OSI, ISDN, ADSL, TCP/IP, HTTP, SMTP, SIP, STB, ITU など必須単語。</p>
+              <h3 class="text-base sm:text-lg font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400">重要単語（ノート＋基本21語）</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">LTE, LAN, WAN, OSI, ISDN, ADSL, CATV, TCP/IP, HTTP, SMTP, VoIP, SIP など基本21語。</p>
             </div>
             <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700 text-xs font-bold text-indigo-600 dark:text-indigo-400 flex justify-between">
               <span>タイピング開始</span><span>→</span>
@@ -339,7 +339,7 @@
             <input type="text" id="dictSearchInput" oninput="renderDictionary()" placeholder="略語・英語・意味で検索..." class="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">
             <select id="dictFilterSelect" onchange="renderDictionary()" class="px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">
               <option value="all">すべて表示（54語）</option>
-              <option value="core">基本重要25語</option>
+              <option value="core">基本重要21語</option>
               <option value="missed">苦手単語のみ</option>
             </select>
           </div>
@@ -700,7 +700,7 @@
       { id: 2, core: true, abbr: "LAN", full: "Local Area Network", alt: [], meaning: "建物内や構内など限定された範囲のコンピュータ同士を接続するネットワーク", note: "" },
       { id: 3, core: true, abbr: "WAN", full: "Wide Area Network", alt: [], meaning: "遠隔地間を通信事業者の回線などで結ぶ広域ネットワーク", note: "" },
       { id: 4, core: true, abbr: "OSI", full: "Open Systems Interconnection", alt: [], meaning: "開放型システム間相互接続（通信機能を7階層に分割した参照モデル）", note: "Systems と複数形（s）になる点に注意！" },
-      { id: 5, core: true, abbr: "ITU", full: "International Telecommunication Union", alt: [], meaning: "情報通信に関する国際標準の策定などを行う国連の専門機関", note: "2025年度過去問 問2に出題！Telecommunication は単数形" },
+      { id: 5, core: false, abbr: "ITU", full: "International Telecommunication Union", alt: [], meaning: "情報通信に関する国際標準の策定などを行う国連の専門機関", note: "2025年度過去問 問2に出題！Telecommunication は単数形" },
       { id: 6, core: true, abbr: "ISDN", full: "Integrated Services Digital Network", alt: [], meaning: "電話・FAX・データ通信を統合したディジタル通信網（2B+D）", note: "Services に複数形の s が必須！（Service単数形は不正解）" },
       { id: 7, core: true, abbr: "ADSL", full: "Asymmetric Digital Subscriber Line", alt: [], meaning: "既存の電話回線を利用して下り高速通信を実現する非対称加入者線", note: "Asymmetric（sが1つ、mが2つ）の綴り頻出！" },
       { id: 8, core: true, abbr: "CATV", full: "Cable Television", alt: [], meaning: "同軸ケーブルや光ケーブルを用いてテレビ放送やネット接続を行う仕組み", note: "" },
@@ -718,9 +718,9 @@
       { id: 20, core: true, abbr: "SMTP", full: "Simple Mail Transfer Protocol", alt: [], meaning: "電子メールを送信・転送するためのプロトコル", note: "" },
       { id: 21, core: true, abbr: "VoIP", full: "Voice over Internet Protocol", alt: [], meaning: "TCP/IPネットワーク上で音声データを送受信する技術（IP電話）", note: "2025年度過去問 問2に出題！" },
       { id: 22, core: true, abbr: "SIP", full: "Session Initiation Protocol", alt: [], meaning: "VoIPなどでセッションの開始・変更・終了を制御する第5層プロトコル", note: "Initiation（i-n-i-t-i-a-t-i-o-n）の綴り注意！" },
-      { id: 23, core: true, abbr: "FTTH", full: "Fiber To The Home", alt: [], meaning: "光ファイバケーブルを一般家庭まで直接引き込むアクセス方式", note: "" },
-      { id: 24, core: true, abbr: "MAC", full: "Media Access Control", alt: ["Media Access Control address"], meaning: "OSI第2層でネットワーク機器を識別する48ビットの物理アドレス", note: "2025年度過去問 問2に出題！" },
-      { id: 25, core: true, abbr: "STB", full: "Set-Top Box", alt: ["Set Top Box"], meaning: "CATVなどの放送信号を受信してテレビ映像に変換する装置", note: "2025年度過去問 問2に出題！" },
+      { id: 23, core: false, abbr: "FTTH", full: "Fiber To The Home", alt: [], meaning: "光ファイバケーブルを一般家庭まで直接引き込むアクセス方式", note: "" },
+      { id: 24, core: false, abbr: "MAC", full: "Media Access Control", alt: ["Media Access Control address"], meaning: "OSI第2層でネットワーク機器を識別する48ビットの物理アドレス", note: "2025年度過去問 問2に出題！" },
+      { id: 25, core: false, abbr: "STB", full: "Set-Top Box", alt: ["Set Top Box"], meaning: "CATVなどの放送信号を受信してテレビ映像に変換する装置", note: "2025年度過去問 問2に出題！" },
       { id: 26, core: false, abbr: "FDMA", full: "Frequency Division Multiple Access", alt: [], meaning: "周波数帯域を分割して複数ユーザが同時通信する多元接続（1G）", note: "Frequency の綴りに注意" },
       { id: 27, core: false, abbr: "TDMA", full: "Time Division Multiple Access", alt: [], meaning: "時間を細かく分割して複数ユーザが通信する多元接続（2G）", note: "" },
       { id: 28, core: false, abbr: "CDMA", full: "Code Division Multiple Access", alt: [], meaning: "拡散符号を用いて同一周波数で複数通信を行う多元接続（3G）", note: "" },
@@ -974,7 +974,7 @@
       document.getElementById('resRate').textContent = rate;
       document.getElementById('resMaxStreak').textContent = spellMaxStreak;
 
-      const modeLabels = { core: '重要単語（ノート＋過去問頻出25語）', all: '全54語（講義資料コンプリート）', missed: '苦手単語の復習' };
+      const modeLabels = { core: '重要単語（ノート＋基本21語）', all: '全54語（講義資料コンプリート）', missed: '苦手単語の復習' };
       document.getElementById('resultModeLabel').textContent = `コース：${modeLabels[spellMode] || ''}`;
 
       const retryBtn = document.getElementById('retryMissedBtn');
@@ -1018,6 +1018,7 @@
       document.getElementById('dictListContainer').innerHTML = filtered.map(item => `
         <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-1.5">
           <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
             <div class="flex items-center gap-2">
               <span class="font-mono font-extrabold text-base sm:text-lg text-indigo-600 dark:text-indigo-400">${escapeHtml(item.abbr)}</span>
               ${item.core ? '<span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold">基本重要</span>' : ''}
