@@ -847,24 +847,36 @@
       if (spellQueue[spellIdx]) speakText(spellQueue[spellIdx].full);
     }
 
-    function buildCharDiff(userRaw, targetFull) {
-      const uChars = userRaw.trim().split('');
-      const tChars = targetFull.split('');
-      const maxLen = Math.max(uChars.length, tChars.length);
-      let uHtml = '';
-      let tHtml = '';
+    function buildWordDiff(userRaw, targetFull) {
+      const uWords = userRaw.trim().split(/\s+/).filter(Boolean);
+      const tWords = targetFull.trim().split(/\s+/).filter(Boolean);
+      const maxLen = Math.max(uWords.length, tWords.length);
+      let uTokens = [];
+      let tTokens = [];
+
       for (let i = 0; i < maxLen; i++) {
-        const uc = uChars[i] || '';
-        const tc = tChars[i] || '';
-        if (uc.toLowerCase() === tc.toLowerCase()) {
-          uHtml += `<span>${escapeHtml(uc)}</span>`;
-          tHtml += `<span>${escapeHtml(tc)}</span>`;
+        const uw = uWords[i] || '';
+        const tw = tWords[i] || '';
+        const normU = uw.toLowerCase().replace(/[-_]/g, '');
+        const normT = tw.toLowerCase().replace(/[-_]/g, '');
+
+        if (normU && normU === normT) {
+          uTokens.push(`<span>${escapeHtml(uw)}</span>`);
+          tTokens.push(`<span>${escapeHtml(tw)}</span>`);
         } else {
-          if (uc) uHtml += `<span class="bg-rose-100 dark:bg-rose-900/80 text-rose-700 dark:text-rose-300 font-bold px-0.5 rounded">${escapeHtml(uc === ' ' ? '␣' : uc)}</span>`;
-          if (tc) tHtml += `<span class="bg-emerald-100 dark:bg-emerald-900/80 text-emerald-700 dark:text-emerald-300 font-bold px-0.5 rounded">${escapeHtml(tc === ' ' ? '␣' : tc)}</span>`;
+          if (uw) {
+            uTokens.push(`<span class="bg-rose-100 dark:bg-rose-900/80 text-rose-700 dark:text-rose-300 font-bold px-1.5 py-0.5 rounded">${escapeHtml(uw)}</span>`);
+          }
+          if (tw) {
+            tTokens.push(`<span class="bg-emerald-100 dark:bg-emerald-900/80 text-emerald-700 dark:text-emerald-300 font-bold px-1.5 py-0.5 rounded">${escapeHtml(tw)}</span>`);
+          }
         }
       }
-      return { uHtml: uHtml || '<span class="text-slate-400">（未入力）</span>', tHtml };
+
+      return {
+        uHtml: uTokens.length > 0 ? uTokens.join(' ') : '<span class="text-slate-400">（未入力）</span>',
+        tHtml: tTokens.join(' ')
+      };
     }
 
     function checkSpellAnswer() {
@@ -926,7 +938,7 @@
           title.textContent = '不正解（スペルを確認しよう）';
         }
 
-        const diff = buildCharDiff(rawVal, item.full);
+        const diff = buildWordDiff(rawVal, item.full);
         document.getElementById('userDiffHtml').innerHTML = diff.uHtml;
         document.getElementById('targetDiffHtml').innerHTML = diff.tHtml;
         diffBox.classList.remove('hidden');
@@ -1016,21 +1028,20 @@
 
       document.getElementById('dictCountLabel').textContent = `${filtered.length}件`;
       document.getElementById('dictListContainer').innerHTML = filtered.map(item => `
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-1.5">
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-1.5 overflow-hidden">
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-            <div class="flex items-center gap-2">
-              <span class="font-mono font-extrabold text-base sm:text-lg text-indigo-600 dark:text-indigo-400">${escapeHtml(item.abbr)}</span>
-              ${item.core ? '<span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold">基本重要</span>' : ''}
-              ${missedIds.has(item.id) ? '<span class="px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-300 text-[10px] font-bold">要復習</span>' : ''}
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+              <span class="font-mono font-extrabold text-base sm:text-lg text-indigo-600 dark:text-indigo-400 break-all">${escapeHtml(item.abbr)}</span>
+              ${item.core ? '<span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold shrink-0">基本重要</span>' : ''}
+              ${missedIds.has(item.id) ? '<span class="px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-300 text-[10px] font-bold shrink-0">要復習</span>' : ''}
             </div>
-            <button onclick="speakText('${escapeHtml(item.full)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-bold">🔊</button>
+            <button onclick="speakText('${escapeHtml(item.full)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-bold shrink-0">🔊</button>
           </div>
-          <div onclick="this.classList.remove('blur-sm','select-none')" class="font-mono font-bold text-sm sm:text-base transition cursor-pointer ${hideEn ? 'blur-sm select-none bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded' : ''}">
+          <div onclick="this.classList.remove('blur-sm','select-none')" class="font-mono font-bold text-sm sm:text-base break-words transition cursor-pointer ${hideEn ? 'blur-sm select-none bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded' : ''}">
             ${escapeHtml(item.full)}
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(item.meaning)}</p>
-          ${item.note ? `<p class="text-[11px] text-amber-600 dark:text-amber-400 font-bold">💡 ${escapeHtml(item.note)}</p>` : ''}
+          <p class="text-xs text-slate-600 dark:text-slate-300 break-words leading-relaxed">${escapeHtml(item.meaning)}</p>
+          ${item.note ? `<p class="text-[11px] text-amber-600 dark:text-amber-400 font-bold break-words">💡 ${escapeHtml(item.note)}</p>` : ''}
         </div>
       `).join('');
     }
