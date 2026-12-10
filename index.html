@@ -64,40 +64,47 @@
     <!-- PC用 上部モードタブ -->
     <nav class="hidden sm:block border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70">
       <div class="max-w-4xl mx-auto px-4 flex gap-1 py-1.5">
-        <button data-tab="spell" onclick="switchTab('spell')" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
-          <span>⌨️</span><span>1. 英語スペル暗記</span>
+        <button data-tab="spell" onclick="switchTab('spell')" class="tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
+          <span>⌨️</span><span>1. 英語スペル</span>
         </button>
-        <button data-tab="calc" onclick="switchTab('calc')" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
-          <span>🧮</span><span>2. 計算問題ドリル</span>
+        <button data-tab="calc" onclick="switchTab('calc')" class="tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
+          <span>🧮</span><span>2. 計算ドリル</span>
         </button>
-        <button data-tab="osi" onclick="switchTab('osi')" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+        <button data-tab="osi" onclick="switchTab('osi')" class="tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
           <span>📶</span><span>3. OSI 7階層</span>
         </button>
-        <button data-tab="qa" onclick="switchTab('qa')" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
-          <span>📝</span><span>4. 一問一答・比較</span>
+        <button data-tab="qa" onclick="switchTab('qa')" class="tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
+          <span>📝</span><span>4. 一問一答</span>
+        </button>
+        <button data-tab="mock" onclick="switchTab('mock')" class="tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
+          <span>🏆</span><span>5. 過去問模試</span>
         </button>
       </div>
     </nav>
   </header>
 
   <!-- スマホ用 固定ボトムナビゲーション -->
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-2 py-1.5">
-    <div class="grid grid-cols-4 gap-1">
-      <button data-tab="spell" onclick="switchTab('spell')" class="tab-btn py-2 px-1 rounded-xl text-[11px] font-bold flex flex-col items-center gap-0.5 transition">
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5">
+    <div class="grid grid-cols-5 gap-1">
+      <button data-tab="spell" onclick="switchTab('spell')" class="tab-btn py-2 px-0.5 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
         <span class="text-base leading-none">⌨️</span>
         <span>英語スペル</span>
       </button>
-      <button data-tab="calc" onclick="switchTab('calc')" class="tab-btn py-2 px-1 rounded-xl text-[11px] font-bold flex flex-col items-center gap-0.5 transition">
+      <button data-tab="calc" onclick="switchTab('calc')" class="tab-btn py-2 px-0.5 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
         <span class="text-base leading-none">🧮</span>
-        <span>計算ドリル</span>
+        <span>計算</span>
       </button>
-      <button data-tab="osi" onclick="switchTab('osi')" class="tab-btn py-2 px-1 rounded-xl text-[11px] font-bold flex flex-col items-center gap-0.5 transition">
+      <button data-tab="osi" onclick="switchTab('osi')" class="tab-btn py-2 px-0.5 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
         <span class="text-base leading-none">📶</span>
-        <span>OSI 7階層</span>
+        <span>OSI 7層</span>
       </button>
-      <button data-tab="qa" onclick="switchTab('qa')" class="tab-btn py-2 px-1 rounded-xl text-[11px] font-bold flex flex-col items-center gap-0.5 transition">
+      <button data-tab="qa" onclick="switchTab('qa')" class="tab-btn py-2 px-0.5 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
         <span class="text-base leading-none">📝</span>
         <span>一問一答</span>
+      </button>
+      <button data-tab="mock" onclick="switchTab('mock')" class="tab-btn py-2 px-0.5 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
+        <span class="text-base leading-none">🏆</span>
+        <span>過去問模試</span>
       </button>
     </div>
   </nav>
@@ -122,7 +129,7 @@
           <div class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-bold mb-2">モード1：正式名称スペルタイピング</div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-1.5">略語の英語正式名称を打ち込んで完全暗記</h2>
           <p class="text-indigo-100 text-xs sm:text-sm leading-relaxed">
-            大文字・小文字やハイフンの有無は自動吸収。タイプミスは1文字単位で赤・緑ハイライト表示されます。（※試験範囲外のISOは除外済）
+            大文字・小文字やハイフンの有無は自動吸収。タイプミスは1文字単位で赤・緑ハイライト表示されます。（※DoS/DDoSのattack必須・ISDNのServices複数形対応済）
           </p>
         </div>
 
@@ -131,10 +138,10 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 text-xs font-bold">最優先・基本</span>
-                <span class="text-xs font-mono font-bold text-slate-400">全 21 問</span>
+                <span class="text-xs font-mono font-bold text-slate-400">全 25 問</span>
               </div>
-              <h3 class="text-base sm:text-lg font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400">重要単語（ノート＋基本21語）</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">LTE, LAN, OSI, ISDN, ADSL, TCP/IP, HTTP, SMTP, SIP などノート記載の必須単語。</p>
+              <h3 class="text-base sm:text-lg font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400">重要単語（ノート＋過去問頻出25語）</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">LTE, LAN, OSI, ISDN, ADSL, TCP/IP, HTTP, SMTP, SIP, STB, ITU など必須単語。</p>
             </div>
             <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700 text-xs font-bold text-indigo-600 dark:text-indigo-400 flex justify-between">
               <span>タイピング開始</span><span>→</span>
@@ -198,7 +205,7 @@
               ← サブモード選択へ
             </button>
             <div class="flex items-center gap-2 font-mono font-bold">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700">問題 <span id="qIndex">1</span>/<span id="qTotal">21</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700">問題 <span id="qIndex">1</span>/<span id="qTotal">25</span></span>
               <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">正答率 <span id="qAccuracy">0</span>%</span>
               <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">🔥<span id="qStreak">0</span></span>
             </div>
@@ -332,7 +339,7 @@
             <input type="text" id="dictSearchInput" oninput="renderDictionary()" placeholder="略語・英語・意味で検索..." class="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">
             <select id="dictFilterSelect" onchange="renderDictionary()" class="px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">
               <option value="all">すべて表示（54語）</option>
-              <option value="core">基本重要21語</option>
+              <option value="core">基本重要25語</option>
               <option value="missed">苦手単語のみ</option>
             </select>
           </div>
@@ -358,7 +365,6 @@
         <p class="text-sky-100 text-xs sm:text-sm">試験頻出の5パターンを数字を変えて無限に出題。解答後には公式と途中式が表示されます。</p>
       </div>
 
-      <!-- パターン選択＆公式リファレンス -->
       <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <label for="calcTypeSelect" class="text-xs font-bold text-slate-500 dark:text-slate-400">出題パターンを選択：</label>
@@ -372,7 +378,6 @@
           </select>
         </div>
 
-        <!-- 公式チートシート折りたたみ -->
         <details class="group text-xs bg-slate-50 dark:bg-slate-900/70 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
           <summary class="font-bold text-sky-600 dark:text-sky-400 cursor-pointer select-none flex items-center justify-between">
             <span>📐 重要公式クイック確認（タップで開閉）</span>
@@ -389,7 +394,6 @@
         </details>
       </div>
 
-      <!-- 計算問題カード -->
       <div class="bg-white dark:bg-slate-800 p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
         <div class="flex items-center justify-between">
           <span id="calcCategoryBadge" class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold">① 交換機なしの回線数</span>
@@ -422,7 +426,6 @@
           </button>
         </div>
 
-        <!-- 計算解説エリア -->
         <div id="calcFeedbackArea" class="hidden space-y-4 pt-2 border-t border-slate-100 dark:border-slate-700">
           <div id="calcFeedbackBanner" class="p-4 rounded-xl border space-y-2.5">
             <div class="flex items-center gap-2">
@@ -448,20 +451,18 @@
       <div class="bg-gradient-to-br from-violet-600 to-purple-700 rounded-2xl p-5 sm:p-6 text-white shadow-md">
         <div class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-bold mb-2">モード3：OSI参照モデル 7階層マスター</div>
         <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-1">階層名・データ単位・機器・プロトコルを完全対応</h2>
-        <p class="text-violet-100 text-xs sm:text-sm">「スイッチングハブは何層？」「フレームは第何層？」といった鉄板問題をクイズと早見表で攻略。</p>
+        <p class="text-violet-100 text-xs sm:text-sm">「スイッチングハブは何層？」「下位層の制御機能は？」といった鉄板問題をクイズと早見表で攻略。</p>
       </div>
 
-      <!-- サブ切替（クイズ / 7階層早見表） -->
       <div class="flex gap-2 bg-white dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700">
         <button id="osiSubQuizBtn" onclick="switchOsiSub('quiz')" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-violet-600 text-white shadow-sm transition">
-          🎯 階層対応クイズ（全24問）
+          🎯 階層対応クイズ（全25問）
         </button>
         <button id="osiSubTableBtn" onclick="switchOsiSub('table')" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
           📋 7階層早見リファレンス表
         </button>
       </div>
 
-      <!-- OSIクイズビュー -->
       <section id="osiQuizSection" class="bg-white dark:bg-slate-800 p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
         <div class="flex items-center justify-between text-xs">
           <span class="px-2.5 py-1 rounded-lg bg-violet-50 dark:bg-violet-950 text-violet-700 dark:text-violet-300 font-bold" id="osiQTypeBadge">機器・プロトコル判定</span>
@@ -470,10 +471,8 @@
 
         <h3 id="osiQuestionText" class="text-base sm:text-lg font-bold leading-relaxed"></h3>
 
-        <!-- 7階層ボタン（第7層〜第1層） -->
         <div id="osiLayerButtons" class="grid grid-cols-1 gap-2"></div>
 
-        <!-- OSI解説フィードバック -->
         <div id="osiFeedbackArea" class="hidden space-y-3 pt-2 border-t border-slate-100 dark:border-slate-700">
           <div id="osiFeedbackBanner" class="p-4 rounded-xl border space-y-1.5">
             <div class="font-extrabold text-base" id="osiFeedbackTitle"></div>
@@ -485,7 +484,6 @@
         </div>
       </section>
 
-      <!-- OSI 7階層早見表ビュー -->
       <section id="osiTableSection" class="hidden space-y-3">
         <p class="text-xs text-slate-500 dark:text-slate-400 px-1">各層をタップすると、試験に出る具体的な役割・機器・プロトコルが開きます。</p>
         <div id="osiAccordionList" class="space-y-2.5"></div>
@@ -502,7 +500,6 @@
         <p class="text-emerald-100 text-xs sm:text-sm">ISDN(2B+D)、CSMA/CDとCA、HDLC、無線LAN周波数、Windowsコマンド、セキュリティ事案まで網羅。</p>
       </div>
 
-      <!-- サブ切替（4択ドリル / 重要比較まとめカード） -->
       <div class="flex gap-2 bg-white dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700">
         <button id="qaSubQuizBtn" onclick="switchQaSub('quiz')" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">
           ✍️ 一問一答・穴埋め演習（全26問）
@@ -512,7 +509,6 @@
         </button>
       </div>
 
-      <!-- 一問一答クイズビュー -->
       <section id="qaQuizSection" class="bg-white dark:bg-slate-800 p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
         <div class="flex items-center justify-between text-xs">
           <span id="qaChapterBadge" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">第6章 アクセス網</span>
@@ -534,25 +530,73 @@
         </div>
       </section>
 
-      <!-- 重要比較まとめカードビュー -->
       <section id="qaCompareSection" class="hidden space-y-3.5"></section>
+    </div>
+
+    <!-- =========================================================
+         TAB 5: 過去問ランダム模試（2025年度中間試験形式・100点満点）
+         ========================================================= -->
+    <div id="tab-mock" class="tab-panel hidden space-y-5">
+      <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold mb-2">モード5：2025年度中間試験 再現ランダム模試（100点満点）</div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-1">本番と同じ大問1〜6構成で実力チェック</h2>
+          <p class="text-amber-50 text-xs sm:text-sm">シャッフルするたびに出題・数値・略語が入れ替わります。最後に自動採点＆解説が出ます。</p>
+        </div>
+        <button onclick="generateMockExam()" class="shrink-0 px-4 py-3 rounded-xl bg-white text-orange-700 hover:bg-amber-50 font-extrabold text-xs sm:text-sm shadow-sm transition">
+          🔄 問題をシャッフルして再挑戦
+        </button>
+      </div>
+
+      <!-- 採点結果サマリーバナー -->
+      <div id="mockResultSummary" class="hidden bg-white dark:bg-slate-800 p-5 sm:p-6 rounded-2xl border-2 border-amber-400 shadow-md space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-amber-600 dark:text-amber-400">2025年度中間試験 模擬試験 採点結果</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold font-mono mt-0.5">
+              合計得点：<span id="mockTotalScore" class="text-indigo-600 dark:text-indigo-400">0</span> <span class="text-base font-normal text-slate-500">/ 100点</span>
+            </h3>
+          </div>
+          <div id="mockRankBadge" class="px-4 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold text-sm">
+            判定中
+          </div>
+        </div>
+        <div id="mockSectionBreakdown" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono pt-2 border-t border-slate-100 dark:border-slate-700"></div>
+      </div>
+
+      <!-- 大問コンテナ -->
+      <div id="mockExamContainer" class="space-y-6"></div>
+
+      <!-- 採点ボタン -->
+      <div id="mockSubmitBar" class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row gap-3">
+        <button onclick="gradeMockExam()" class="flex-1 py-4 px-6 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-base shadow-sm transition">
+          📝 答案を提出して自動採点する（100点満点）
+        </button>
+        <button onclick="generateMockExam()" class="py-4 px-5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 font-bold text-sm transition">
+          🔄 問題を入れ替える
+        </button>
+      </div>
     </div>
 
   </main>
 
   <script>
     // =========================================================================
-    // 0. 全体統計・テーマ・音声ユーティリティ
+    // 共通ユーティリティ・状態管理
     // =========================================================================
+    let ttsEnabled = true;
     let globalStats = JSON.parse(localStorage.getItem('ine_global_stats') || '{"solved":0,"correct":0}');
     let missedIds = new Set(JSON.parse(localStorage.getItem('ine_missed_ids') || '[]'));
-    let ttsEnabled = true;
 
-    function updateGlobalStats(isCorrect) {
-      globalStats.solved++;
-      if (isCorrect) globalStats.correct++;
+    function saveGlobalStats() {
       localStorage.setItem('ine_global_stats', JSON.stringify(globalStats));
       renderGlobalStats();
+    }
+
+    function recordGlobalAttempt(isCorrect) {
+      globalStats.solved += 1;
+      if (isCorrect) globalStats.correct += 1;
+      saveGlobalStats();
     }
 
     function renderGlobalStats() {
@@ -565,8 +609,38 @@
 
     function resetAllStats() {
       globalStats = { solved: 0, correct: 0 };
-      localStorage.setItem('ine_global_stats', JSON.stringify(globalStats));
-      renderGlobalStats();
+      saveGlobalStats();
+    }
+
+    function saveMissedIds() {
+      localStorage.setItem('ine_missed_ids', JSON.stringify([...missedIds]));
+      updateMissedBadge();
+    }
+
+    function updateMissedBadge() {
+      const count = missedIds.size;
+      const badge = document.getElementById('missedCountBadge');
+      const btnText = document.getElementById('reviewBtnText');
+      if (badge) badge.textContent = `${count} 語記録中`;
+      if (btnText) btnText.textContent = count > 0 ? `苦手 ${count} 語をテストする` : '苦手単語はありません';
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
 
     function toggleDarkMode() {
@@ -590,22 +664,7 @@
       window.speechSynthesis.speak(utter);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    // メインタブ切替
+    // タブ切り替え制御
     function switchTab(tabName) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
@@ -614,10 +673,10 @@
         const active = btn.dataset.tab === tabName;
         if (active) {
           btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-          btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-200/70', 'dark:hover:bg-slate-800');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
         } else {
           btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-          btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-200/70', 'dark:hover:bg-slate-800');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300');
         }
       });
 
@@ -627,6 +686,8 @@
         initOsiModule();
       } else if (tabName === 'qa' && qaQueue.length === 0) {
         initQaModule();
+      } else if (tabName === 'mock' && !currentMockExam) {
+        generateMockExam();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -635,145 +696,132 @@
     // 1. 英語スペルタイピング（全54語）
     // =========================================================================
     const VOCAB_DATA = [
-      { id: 1, core: true, abbr: "LTE", full: "Long Term Evolution", alt: [], meaning: "携帯電話のデータ通信方式の一つ（3.9G）", note: "" },
-      { id: 2, core: true, abbr: "LAN", full: "Local Area Network", alt: [], meaning: "建物内などの限られた範囲でコンピュータ同士を接続するネットワーク", note: "" },
-      { id: 3, core: true, abbr: "OSI", full: "Open Systems Interconnection", alt: [], meaning: "開放型システム間相互接続（7階層モデル）", note: "Systems と複数形になる点に注意！" },
-      { id: 4, core: true, abbr: "ITU", full: "International Telecommunication Union", alt: [], meaning: "情報通信に関する国際標準の策定などを行う国際機関", note: "Telecommunication は単数形" },
-      { id: 5, core: true, abbr: "ISDN", full: "Integrated Services Digital Network", alt: [], meaning: "電話やFAX、データ通信などを統合化したディジタル通信網", note: "Services と複数形の s が必須です！" },
-      { id: 6, core: true, abbr: "ADSL", full: "Asymmetric Digital Subscriber Line", alt: [], meaning: "既存の電話回線を利用した非対称ディジタル加入者線", note: "Asymmetric（sが1つ、mが2つ）の綴り頻出！" },
-      { id: 7, core: true, abbr: "CATV", full: "Cable Television", alt: [], meaning: "ケーブルを用いてテレビ放送やデータ通信を行うシステム", note: "" },
-      { id: 8, core: true, abbr: "IP", full: "Internet Protocol", alt: [], meaning: "IPアドレスに基づいてパケットを宛先まで届ける第3層プロトコル", note: "" },
-      { id: 9, core: true, abbr: "TCP", full: "Transmission Control Protocol", alt: [], meaning: "コネクションを確立してから通信する信頼性重視の第4層プロトコル", note: "Transmission（sが2つ）に注意" },
-      { id: 10, core: true, abbr: "UDP", full: "User Datagram Protocol", alt: [], meaning: "コネクションを確立せず通信するリアルタイム性重視の第4層プロトコル", note: "" },
-      { id: 11, core: true, abbr: "DoS", full: "Denial of Service attack", alt: [], meaning: "サーバやネットワークに過剰な負荷をかけて妨害する攻撃", note: "最後の attack まで書いて正解になります！" },
-      { id: 12, core: true, abbr: "DDoS", full: "Distributed Denial of Service attack", alt: [], meaning: "複数の踏み台から一斉に過剰な負荷をかける分散型サービス妨害攻撃", note: "最後の attack まで書いて正解になります！" },
-      { id: 13, core: true, abbr: "DNS", full: "Domain Name System", alt: [], meaning: "IPアドレスとドメイン名の対応を管理・変換する仕組み", note: "" },
-      { id: 14, core: true, abbr: "DHCP", full: "Dynamic Host Configuration Protocol", alt: [], meaning: "ネットワークに接続する機器にIPアドレスなどを自動割り当てするプロトコル", note: "Configuration の綴りに注意" },
-      { id: 15, core: true, abbr: "WWW", full: "World Wide Web", alt: [], meaning: "世界中のWebページをインターネット上で閲覧できる仕組み", note: "" },
-      { id: 16, core: true, abbr: "URL", full: "Uniform Resource Locator", alt: [], meaning: "インターネット上にある情報（リソース）の場所を示す表記法", note: "" },
-      { id: 17, core: true, abbr: "HTTP", full: "Hypertext Transfer Protocol", alt: ["Hyper Text Transfer Protocol"], meaning: "WebブラウザとWebサーバ間でHTMLなどを送受信するプロトコル", note: "Hypertext は1語でも2語（Hyper Text）でもOK" },
-      { id: 18, core: true, abbr: "HTML", full: "Hypertext Markup Language", alt: ["Hyper Text Markup Language"], meaning: "Webページを作成するためのマークアップ言語", note: "Hypertext は1語でも2語（Hyper Text）でもOK" },
-      { id: 19, core: true, abbr: "SMTP", full: "Simple Mail Transfer Protocol", alt: [], meaning: "電子メールを送信・転送するためのプロトコル", note: "" },
-      { id: 20, core: true, abbr: "VoIP", full: "Voice over Internet Protocol", alt: [], meaning: "IPネットワーク上で音声データを送受信する技術（IP電話）", note: "" },
-      { id: 21, core: true, abbr: "SIP", full: "Session Initiation Protocol", alt: [], meaning: "VoIPなどでセッションの開始・変更・終了を行う第5層プロトコル", note: "Initiation（開始）のスペル注意！" },
-      { id: 22, core: false, abbr: "FDMA", full: "Frequency Division Multiple Access", alt: [], meaning: "周波数分割多元接続（1G携帯電話などで採用）", note: "" },
-      { id: 23, core: false, abbr: "TDMA", full: "Time Division Multiple Access", alt: [], meaning: "時分割多元接続（2G携帯電話などで採用）", note: "" },
-      { id: 24, core: false, abbr: "CDMA", full: "Code Division Multiple Access", alt: [], meaning: "符号分割多元接続（3G携帯電話などで採用）", note: "" },
-      { id: 25, core: false, abbr: "OFDMA", full: "Orthogonal Frequency Division Multiple Access", alt: [], meaning: "直交周波数分割多元接続（LTE・5Gなどで採用）", note: "Orthogonal（直交）のスペル注意！" },
-      { id: 26, core: false, abbr: "OFDM", full: "Orthogonal Frequency Division Multiplexing", alt: ["Orthogonal Frequency-Division Multiplexing"], meaning: "直交周波数分割多重方式", note: "末尾は Multiplexing" },
-      { id: 27, core: false, abbr: "FTTH", full: "Fiber To The Home", alt: [], meaning: "家庭まで光ファイバケーブルを引き込むアクセス網", note: "" },
-      { id: 28, core: false, abbr: "BER", full: "Bit Error Rate", alt: ["Bit Error Ratio"], meaning: "ビット誤り率（伝送路の品質評価尺度・小さいほど高品質）", note: "" },
-      { id: 29, core: false, abbr: "ASK", full: "Amplitude Shift Keying", alt: [], meaning: "振幅偏移変調（ディジタル変調方式の一つ）", note: "" },
-      { id: 30, core: false, abbr: "FSK", full: "Frequency Shift Keying", alt: [], meaning: "周波数偏移変調（ディジタル変調方式の一つ）", note: "" },
-      { id: 31, core: false, abbr: "PSK", full: "Phase Shift Keying", alt: [], meaning: "位相偏移変調（ディジタル変調方式の一つ）", note: "" },
-      { id: 32, core: false, abbr: "QAM", full: "Quadrature Amplitude Modulation", alt: [], meaning: "振幅位相変調（64QAMなど多値変調に利用）", note: "Quadrature（直交）の綴りに注意！" },
-      { id: 33, core: false, abbr: "FDM", full: "Frequency Division Multiplexing", alt: [], meaning: "周波数分割多重", note: "" },
-      { id: 34, core: false, abbr: "TDM", full: "Time Division Multiplexing", alt: [], meaning: "時分割多重", note: "" },
-      { id: 35, core: false, abbr: "CDM", full: "Code Division Multiplexing", alt: [], meaning: "符号分割多重", note: "" },
-      { id: 36, core: false, abbr: "WDM", full: "Wavelength Division Multiplexing", alt: ["Wave Division Multiplexing"], meaning: "波長分割多重（光ファイバ通信などで利用）", note: "教科書表記の Wave Division Multiplexing もOK" },
-      { id: 37, core: false, abbr: "FQDN", full: "Fully Qualified Domain Name", alt: [], meaning: "ホスト名とドメイン名をすべて省略せずに記述した完全修飾ドメイン名", note: "Qualified の綴りに注意" },
-      { id: 38, core: false, abbr: "DSU", full: "Digital Service Unit", alt: [], meaning: "ISDN回線と端末を接続する回線終端装置", note: "" },
-      { id: 39, core: false, abbr: "ONU", full: "Optical Network Unit", alt: [], meaning: "光信号と電気信号を変換する光回線終端装置", note: "" },
-      { id: 40, core: false, abbr: "STB", full: "Set-Top Box", alt: ["Set Top Box"], meaning: "CATVなどの放送信号を受信してテレビ映像に変換する装置", note: "" },
-      { id: 41, core: false, abbr: "HDLC", full: "High-level Data Link Control", alt: ["High Level Data Link Control"], meaning: "ビット単位で全二重通信やCRC誤り制御を行うデータリンク制御手順", note: "" },
-      { id: 42, core: false, abbr: "CRC", full: "Cyclic Redundancy Check", alt: [], meaning: "巡回冗長検査（HDLCなどで使われる強力な誤り検出方式）", note: "Cyclic / Redundancy のスペル注意！" },
-      { id: 43, core: false, abbr: "EDI", full: "Electronic Data Interchange", alt: [], meaning: "企業間で商取引データを電子的に交換する仕組み", note: "" },
-      { id: 44, core: false, abbr: "PON", full: "Passive Optical Network", alt: [], meaning: "光スプリッタを用いて1本の光ファイバを複数ユーザで共有する構成", note: "" },
-      { id: 45, core: false, abbr: "UTP", full: "Unshielded Twisted Pair", alt: [], meaning: "シールドのないツイストペアケーブル（一般家庭・オフィスで標準）", note: "Unshielded（ieの順）に注意" },
-      { id: 46, core: false, abbr: "STP", full: "Shielded Twisted Pair", alt: [], meaning: "シールドがあり外部雑音に強いツイストペアケーブル", note: "" },
-      { id: 47, core: false, abbr: "MAC", full: "Media Access Control", alt: [], meaning: "ネットワーク機器を識別する48ビットの物理アドレス制御方式", note: "" },
-      { id: 48, core: false, abbr: "CSMA/CD", full: "Carrier Sense Multiple Access with Collision Detection", alt: ["Carrier Sense Multiple Access Collision Detection"], meaning: "有線LANで衝突を検出して再送するアクセス制御方式", note: "Detection（検出）" },
-      { id: 49, core: false, abbr: "CSMA/CA", full: "Carrier Sense Multiple Access with Collision Avoidance", alt: ["Carrier Sense Multiple Access Collision Avoidance"], meaning: "無線LANで衝突を回避するアクセス制御方式", note: "Avoidance（回避）の綴りに注意！" },
-      { id: 50, core: false, abbr: "WEP", full: "Wired Equivalent Privacy", alt: [], meaning: "初期の無線LAN暗号化方式（現在は脆弱性のため使用非推奨）", note: "Equivalent のスペル頻出！" },
-      { id: 51, core: false, abbr: "WPA", full: "Wi-Fi Protected Access", alt: ["WiFi Protected Access"], meaning: "無線LANのセキュリティプロトコル（現在はWPA2/WPA3が主流）", note: "" },
-      { id: 52, core: false, abbr: "SSID", full: "Service Set Identifier", alt: [], meaning: "無線LANのアクセスポイントを識別するネットワーク名", note: "Identifier の綴りに注意" },
-      { id: 53, core: false, abbr: "RaaS", full: "Ransomware as a Service", alt: [], meaning: "ランサムウェアをサービスとして提供するサイバー犯罪形態", note: "" },
-      { id: 54, core: false, abbr: "eKYC", full: "electronic Know Your Customer", alt: [], meaning: "オンライン上で完結する本人確認", note: "" }
+      { id: 1, core: true, abbr: "LTE", full: "Long Term Evolution", alt: [], meaning: "第3.9世代（3.9G）の携帯電話通信方式。多元接続はOFDMA", note: "" },
+      { id: 2, core: true, abbr: "LAN", full: "Local Area Network", alt: [], meaning: "建物内や構内など限定された範囲のコンピュータ同士を接続するネットワーク", note: "" },
+      { id: 3, core: true, abbr: "WAN", full: "Wide Area Network", alt: [], meaning: "遠隔地間を通信事業者の回線などで結ぶ広域ネットワーク", note: "" },
+      { id: 4, core: true, abbr: "OSI", full: "Open Systems Interconnection", alt: [], meaning: "開放型システム間相互接続（通信機能を7階層に分割した参照モデル）", note: "Systems と複数形（s）になる点に注意！" },
+      { id: 5, core: true, abbr: "ITU", full: "International Telecommunication Union", alt: [], meaning: "情報通信に関する国際標準の策定などを行う国連の専門機関", note: "2025年度過去問 問2に出題！Telecommunication は単数形" },
+      { id: 6, core: true, abbr: "ISDN", full: "Integrated Services Digital Network", alt: [], meaning: "電話・FAX・データ通信を統合したディジタル通信網（2B+D）", note: "Services に複数形の s が必須！（Service単数形は不正解）" },
+      { id: 7, core: true, abbr: "ADSL", full: "Asymmetric Digital Subscriber Line", alt: [], meaning: "既存の電話回線を利用して下り高速通信を実現する非対称加入者線", note: "Asymmetric（sが1つ、mが2つ）の綴り頻出！" },
+      { id: 8, core: true, abbr: "CATV", full: "Cable Television", alt: [], meaning: "同軸ケーブルや光ケーブルを用いてテレビ放送やネット接続を行う仕組み", note: "" },
+      { id: 9, core: true, abbr: "IP", full: "Internet Protocol", alt: [], meaning: "OSI第3層でIPアドレスに基づきパケットを宛先まで届ける（ルーティング）規約", note: "" },
+      { id: 10, core: true, abbr: "TCP", full: "Transmission Control Protocol", alt: [], meaning: "OSI第4層のコネクション型プロトコル（接続確立・再送制御で信頼性重視）", note: "Transmission（sが2つ）の綴りに注意" },
+      { id: 11, core: true, abbr: "UDP", full: "User Datagram Protocol", alt: [], meaning: "OSI第4層のコネクションレス型プロトコル（リアルタイム性重視）", note: "2025年度過去問 問2に出題！" },
+      { id: 12, core: true, abbr: "DoS", full: "Denial of Service attack", alt: [], meaning: "サーバやネットワークに意図的に過剰な負荷をかけて妨害する攻撃", note: "最後に attack まで入力して正解！" },
+      { id: 13, core: true, abbr: "DDoS", full: "Distributed Denial of Service attack", alt: [], meaning: "多数の踏み台から一斉に過剰な負荷をかける分散型サービス妨害攻撃", note: "Distributed ＋ Denial of Service ＋ attack まで必須！" },
+      { id: 14, core: true, abbr: "DNS", full: "Domain Name System", alt: [], meaning: "ドメイン名とIPアドレスの対応を管理・変換（名前解決）する仕組み", note: "" },
+      { id: 15, core: true, abbr: "DHCP", full: "Dynamic Host Configuration Protocol", alt: [], meaning: "ネットワークに接続する機器にIPアドレス等を自動割り当てするプロトコル", note: "Configuration の綴りに注意" },
+      { id: 16, core: true, abbr: "WWW", full: "World Wide Web", alt: [], meaning: "インターネット上の文書や画像をハイパーリンクで閲覧できる仕組み", note: "" },
+      { id: 17, core: true, abbr: "URL", full: "Uniform Resource Locator", alt: [], meaning: "インターネット上にある情報（リソース）の場所を示す表記法", note: "2025年度過去問 問2に出題！" },
+      { id: 18, core: true, abbr: "HTTP", full: "Hypertext Transfer Protocol", alt: ["Hyper Text Transfer Protocol"], meaning: "WebブラウザとWebサーバ間でHTMLなどを送受信する第7層プロトコル", note: "Hypertext / Hyper Text どちらも正解" },
+      { id: 19, core: true, abbr: "HTML", full: "Hypertext Markup Language", alt: ["Hyper Text Markup Language"], meaning: "Webページを記述するためのマークアップ言語", note: "Hypertext / Hyper Text どちらも正解" },
+      { id: 20, core: true, abbr: "SMTP", full: "Simple Mail Transfer Protocol", alt: [], meaning: "電子メールを送信・転送するためのプロトコル", note: "" },
+      { id: 21, core: true, abbr: "VoIP", full: "Voice over Internet Protocol", alt: [], meaning: "TCP/IPネットワーク上で音声データを送受信する技術（IP電話）", note: "2025年度過去問 問2に出題！" },
+      { id: 22, core: true, abbr: "SIP", full: "Session Initiation Protocol", alt: [], meaning: "VoIPなどでセッションの開始・変更・終了を制御する第5層プロトコル", note: "Initiation（i-n-i-t-i-a-t-i-o-n）の綴り注意！" },
+      { id: 23, core: true, abbr: "FTTH", full: "Fiber To The Home", alt: [], meaning: "光ファイバケーブルを一般家庭まで直接引き込むアクセス方式", note: "" },
+      { id: 24, core: true, abbr: "MAC", full: "Media Access Control", alt: ["Media Access Control address"], meaning: "OSI第2層でネットワーク機器を識別する48ビットの物理アドレス", note: "2025年度過去問 問2に出題！" },
+      { id: 25, core: true, abbr: "STB", full: "Set-Top Box", alt: ["Set Top Box"], meaning: "CATVなどの放送信号を受信してテレビ映像に変換する装置", note: "2025年度過去問 問2に出題！" },
+      { id: 26, core: false, abbr: "FDMA", full: "Frequency Division Multiple Access", alt: [], meaning: "周波数帯域を分割して複数ユーザが同時通信する多元接続（1G）", note: "Frequency の綴りに注意" },
+      { id: 27, core: false, abbr: "TDMA", full: "Time Division Multiple Access", alt: [], meaning: "時間を細かく分割して複数ユーザが通信する多元接続（2G）", note: "" },
+      { id: 28, core: false, abbr: "CDMA", full: "Code Division Multiple Access", alt: [], meaning: "拡散符号を用いて同一周波数で複数通信を行う多元接続（3G）", note: "" },
+      { id: 29, core: false, abbr: "OFDMA", full: "Orthogonal Frequency Division Multiple Access", alt: [], meaning: "直交する多数の搬送波を複数ユーザに割り当てる多元接続（LTE/5G）", note: "Orthogonal（直交）がポイント" },
+      { id: 30, core: false, abbr: "OFDM", full: "Orthogonal Frequency Division Multiplexing", alt: [], meaning: "直交周波数分割多重方式（無線LANや地上デジタル放送でも利用）", note: "最後は Multiplexing（多重化）" },
+      { id: 31, core: false, abbr: "AM", full: "Amplitude Modulation", alt: [], meaning: "信号の大きさに合わせて搬送波の振幅を変化させる変調方式", note: "Amplitude（振幅）" },
+      { id: 32, core: false, abbr: "FM", full: "Frequency Modulation", alt: [], meaning: "信号の大きさに合わせて搬送波の周波数を変化させる変調方式", note: "" },
+      { id: 33, core: false, abbr: "PM", full: "Phase Modulation", alt: [], meaning: "信号の大きさに合わせて搬送波の位相を変化させる変調方式", note: "Phase（位相）" },
+      { id: 34, core: false, abbr: "ASK", full: "Amplitude Shift Keying", alt: [], meaning: "ディジタル信号に応じて搬送波の振幅を変化させる変調方式", note: "" },
+      { id: 35, core: false, abbr: "FSK", full: "Frequency Shift Keying", alt: [], meaning: "ディジタル信号に応じて搬送波の周波数を変化させる変調方式", note: "" },
+      { id: 36, core: false, abbr: "PSK", full: "Phase Shift Keying", alt: [], meaning: "ディジタル信号に応じて搬送波の位相を変化させる変調方式", note: "" },
+      { id: 37, core: false, abbr: "QAM", full: "Quadrature Amplitude Modulation", alt: [], meaning: "振幅と位相の両方を組み合わせて多値伝送するディジタル変調方式", note: "Quadrature（直交）の綴りに注意" },
+      { id: 38, core: false, abbr: "BER", full: "Bit Error Rate", alt: ["Bit Error Ratio"], meaning: "伝送した全ビット数に対する誤りビット数の割合（伝送品質の尺度）", note: "" },
+      { id: 39, core: false, abbr: "FDM", full: "Frequency Division Multiplexing", alt: [], meaning: "周波数分割多重方式", note: "" },
+      { id: 40, core: false, abbr: "TDM", full: "Time Division Multiplexing", alt: [], meaning: "時分割多重方式", note: "" },
+      { id: 41, core: false, abbr: "CDM", full: "Code Division Multiplexing", alt: [], meaning: "符号分割多重方式", note: "" },
+      { id: 42, core: false, abbr: "WDM", full: "Wavelength Division Multiplexing", alt: ["Wave Division Multiplexing"], meaning: "1本の光ファイバに波長の異なる複数の光信号を乗せる波長分割多重", note: "" },
+      { id: 43, core: false, abbr: "FQDN", full: "Fully Qualified Domain Name", alt: [], meaning: "ホスト名とドメイン名をすべて省略せずに記述した完全修飾ドメイン名", note: "Qualified の綴りに注意" },
+      { id: 44, core: false, abbr: "DSU", full: "Digital Service Unit", alt: [], meaning: "ISDN回線と端末を接続する回線終端装置", note: "" },
+      { id: 45, core: false, abbr: "ONU", full: "Optical Network Unit", alt: [], meaning: "光信号と電気信号を変換する光回線終端装置", note: "" },
+      { id: 46, core: false, abbr: "HDLC", full: "High-level Data Link Control", alt: ["High Level Data Link Control"], meaning: "ビット単位で全二重通信やCRC誤り制御を行うデータリンク制御手順", note: "" },
+      { id: 47, core: false, abbr: "CRC", full: "Cyclic Redundancy Check", alt: [], meaning: "生成多項式を用いた除算の余りで誤りを検出する巡回冗長検査", note: "Redundancy（冗長性）の綴りに注意" },
+      { id: 48, core: false, abbr: "EDI", full: "Electronic Data Interchange", alt: [], meaning: "企業間で受発注などの商取引データを標準形式で電子交換する仕組み", note: "" },
+      { id: 49, core: false, abbr: "PON", full: "Passive Optical Network", alt: [], meaning: "光スプリッタを用いて1本の光ファイバを複数ユーザで共有する構成", note: "" },
+      { id: 50, core: false, abbr: "UTP", full: "Unshielded Twisted Pair", alt: [], meaning: "シールド（遮蔽）がなく外部雑音に弱いツイストペアケーブル", note: "Unshielded（i-eの順）注意" },
+      { id: 51, core: false, abbr: "STP", full: "Shielded Twisted Pair", alt: [], meaning: "金属シールドがあり外部雑音に強いツイストペアケーブル", note: "Shielded（i-eの順）注意" },
+      { id: 52, core: false, abbr: "CSMA/CD", full: "Carrier Sense Multiple Access with Collision Detection", alt: ["Carrier Sense Multiple Access Collision Detection"], meaning: "有線LANで信号の衝突（コリジョン）を検出して再送制御する方式", note: "Detection（検出）" },
+      { id: 53, core: false, abbr: "CSMA/CA", full: "Carrier Sense Multiple Access with Collision Avoidance", alt: ["Carrier Sense Multiple Access Collision Avoidance"], meaning: "無線LANで送信前に待機時間を設けて衝突を回避する方式", note: "Avoidance（回避）" },
+      { id: 54, core: false, abbr: "WEP", full: "Wired Equivalent Privacy", alt: [], meaning: "初期の無線LAN暗号化規格（脆弱性があり現在は使用非推奨）", note: "Equivalent の綴りに注意" }
     ];
 
     let spellMode = 'core';
     let spellQueue = [];
-    let spellIndex = 0;
-    let spellCorrect = 0;
+    let spellIdx = 0;
+    let spellCorrectCount = 0;
     let spellStreak = 0;
     let spellMaxStreak = 0;
-    let sessionMissed = [];
     let isSpellAnswered = false;
+    let sessionMissedItems = [];
 
-    function saveMissedIds() {
-      localStorage.setItem('ine_missed_ids', JSON.stringify([...missedIds]));
-      updateMissedBadge();
-    }
-
-    function updateMissedBadge() {
-      const count = missedIds.size;
-      document.getElementById('missedCountBadge').textContent = `${count} 語記録中`;
-      document.getElementById('reviewBtnText').textContent = count > 0 ? `記録された ${count} 語をテスト` : '現在ミスした単語はありません';
-    }
-
-    function switchSpellSubView(viewId) {
-      ['spellHomeView', 'spellQuizView', 'spellResultView', 'spellDictView'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      document.getElementById(viewId).classList.remove('hidden');
+    function normalizeAnswer(str) {
+      return str.trim().toLowerCase().replace(/[-_]/g, ' ').replace(/\s+/g, ' ');
     }
 
     function showSpellHome() {
-      window.speechSynthesis && window.speechSynthesis.cancel();
+      document.getElementById('spellHomeView').classList.remove('hidden');
+      document.getElementById('spellQuizView').classList.add('hidden');
+      document.getElementById('spellResultView').classList.add('hidden');
+      document.getElementById('spellDictView').classList.add('hidden');
       updateMissedBadge();
-      switchSpellSubView('spellHomeView');
     }
 
     function startSpellQuiz(mode) {
       spellMode = mode;
       let pool = [];
-      if (mode === 'core') pool = VOCAB_DATA.filter(v => v.core);
-      else if (mode === 'all') pool = [...VOCAB_DATA];
-      else if (mode === 'missed') {
+      if (mode === 'core') {
+        pool = VOCAB_DATA.filter(v => v.core);
+      } else if (mode === 'all') {
+        pool = [...VOCAB_DATA];
+      } else if (mode === 'missed') {
         pool = VOCAB_DATA.filter(v => missedIds.has(v.id));
         if (pool.length === 0) {
-          document.getElementById('spellHomeAlertText').textContent = '現在、苦手単語リストは空です！まずは「重要単語」や「全54語」に挑戦しましょう。';
-          document.getElementById('spellHomeAlert').classList.remove('hidden');
+          const alertBox = document.getElementById('spellHomeAlert');
+          document.getElementById('spellHomeAlertText').textContent = '現在記録されている苦手単語はありません！';
+          alertBox.classList.remove('hidden');
           return;
         }
       }
-      document.getElementById('spellHomeAlert').classList.add('hidden');
+
       spellQueue = shuffleArray(pool);
-      spellIndex = 0;
-      spellCorrect = 0;
+      spellIdx = 0;
+      spellCorrectCount = 0;
       spellStreak = 0;
       spellMaxStreak = 0;
-      sessionMissed = [];
-      switchSpellSubView('spellQuizView');
+      sessionMissedItems = [];
+
+      document.getElementById('spellHomeAlert').classList.add('hidden');
+      document.getElementById('spellHomeView').classList.add('hidden');
+      document.getElementById('spellResultView').classList.add('hidden');
+      document.getElementById('spellDictView').classList.add('hidden');
+      document.getElementById('spellQuizView').classList.remove('hidden');
+
       renderSpellQuestion();
     }
 
     function renderSpellQuestion() {
       isSpellAnswered = false;
-      const item = spellQueue[spellIndex];
-      document.getElementById('qIndex').textContent = spellIndex + 1;
+      const item = spellQueue[spellIdx];
+      document.getElementById('qIndex').textContent = spellIdx + 1;
       document.getElementById('qTotal').textContent = spellQueue.length;
-      const acc = spellIndex === 0 ? 0 : Math.round((spellCorrect / spellIndex) * 100);
+      const acc = spellIdx === 0 ? 0 : Math.round((spellCorrectCount / spellIdx) * 100);
       document.getElementById('qAccuracy').textContent = acc;
       document.getElementById('qStreak').textContent = spellStreak;
-      document.getElementById('spellProgressBar').style.width = `${(spellIndex / spellQueue.length) * 100}%`;
+      document.getElementById('spellProgressBar').style.width = `${(spellIdx / spellQueue.length) * 100}%`;
 
-      const badge = document.getElementById('qCategoryBadge');
-      if (item.core) {
-        badge.textContent = '★ 基本重要21語';
-        badge.className = 'inline-block px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-xs font-bold mb-1.5';
-      } else {
-        badge.textContent = '講義資料コンプリート';
-        badge.className = 'inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-300 text-xs font-bold mb-1.5';
-      }
-
+      document.getElementById('qCategoryBadge').textContent = item.core ? '★ 最優先・基本重要語' : '講義資料 専門用語';
       document.getElementById('qAbbr').textContent = item.abbr;
       document.getElementById('qMeaning').textContent = item.meaning;
 
-      const hintBox = document.getElementById('hintBox');
-      hintBox.classList.add('hidden');
-      document.getElementById('hintBtn').disabled = false;
-      document.getElementById('hintBtn').classList.remove('opacity-50');
+      document.getElementById('hintBox').classList.add('hidden');
+      document.getElementById('hintBox').textContent = '';
 
       const input = document.getElementById('answerInput');
       input.value = '';
@@ -786,86 +834,102 @@
     }
 
     function showInitialHint() {
-      const item = spellQueue[spellIndex];
+      const item = spellQueue[spellIdx];
       const words = item.full.split(' ');
-      const masked = words.map(w => w.length <= 1 ? w : w[0] + '_'.repeat(w.length - 1)).join('  ');
-      const hintBox = document.getElementById('hintBox');
-      hintBox.textContent = `${masked}  （${words.length}語）`;
-      hintBox.classList.remove('hidden');
-      document.getElementById('hintBtn').disabled = true;
-      document.getElementById('hintBtn').classList.add('opacity-50');
+      const masked = words.map(w => w[0] + '_'.repeat(Math.max(1, w.length - 1))).join('  ');
+      const box = document.getElementById('hintBox');
+      box.textContent = `ヒント（${words.length}語）： ${masked}`;
+      box.classList.remove('hidden');
       document.getElementById('answerInput').focus();
     }
 
-    function normalizeAnswer(str) {
-      return str.trim().toLowerCase().replace(/[-‐‑‒–—]/g, ' ').replace(/\s+/g, ' ');
+    function speakCurrentSpell() {
+      if (spellQueue[spellIdx]) speakText(spellQueue[spellIdx].full);
+    }
+
+    function buildCharDiff(userRaw, targetFull) {
+      const uChars = userRaw.trim().split('');
+      const tChars = targetFull.split('');
+      const maxLen = Math.max(uChars.length, tChars.length);
+      let uHtml = '';
+      let tHtml = '';
+      for (let i = 0; i < maxLen; i++) {
+        const uc = uChars[i] || '';
+        const tc = tChars[i] || '';
+        if (uc.toLowerCase() === tc.toLowerCase()) {
+          uHtml += `<span>${escapeHtml(uc)}</span>`;
+          tHtml += `<span>${escapeHtml(tc)}</span>`;
+        } else {
+          if (uc) uHtml += `<span class="bg-rose-100 dark:bg-rose-900/80 text-rose-700 dark:text-rose-300 font-bold px-0.5 rounded">${escapeHtml(uc === ' ' ? '␣' : uc)}</span>`;
+          if (tc) tHtml += `<span class="bg-emerald-100 dark:bg-emerald-900/80 text-emerald-700 dark:text-emerald-300 font-bold px-0.5 rounded">${escapeHtml(tc === ' ' ? '␣' : tc)}</span>`;
+        }
+      }
+      return { uHtml: uHtml || '<span class="text-slate-400">（未入力）</span>', tHtml };
     }
 
     function checkSpellAnswer() {
       if (isSpellAnswered) return;
-      const inputEl = document.getElementById('answerInput');
-      if (!inputEl.value.trim()) { inputEl.focus(); return; }
+      const input = document.getElementById('answerInput');
+      const rawVal = input.value;
+      if (!rawVal.trim()) {
+        input.focus();
+        return;
+      }
+
       isSpellAnswered = true;
-      inputEl.disabled = true;
-      const item = spellQueue[spellIndex];
-      const isCorrect = [item.full, ...(item.alt || [])].map(normalizeAnswer).includes(normalizeAnswer(inputEl.value));
-      processSpellResult(isCorrect, inputEl.value.trim());
-    }
+      input.disabled = true;
 
-    function skipSpellQuestion() {
-      if (isSpellAnswered) return;
-      isSpellAnswered = true;
-      document.getElementById('answerInput').disabled = true;
-      processSpellResult(false, '（未入力スキップ）');
-    }
+      const item = spellQueue[spellIdx];
+      const normUser = normalizeAnswer(rawVal);
+      const validList = [item.full, ...(item.alt || [])].map(normalizeAnswer);
+      const isCorrect = validList.includes(normUser);
 
-    function processSpellResult(isCorrect, userRawText) {
-      const item = spellQueue[spellIndex];
-      const inputEl = document.getElementById('answerInput');
-      const banner = document.getElementById('feedbackBanner');
-      const diffContainer = document.getElementById('diffContainer');
-      const noteEl = document.getElementById('feedbackNote');
-
-      updateGlobalStats(isCorrect);
+      recordGlobalAttempt(isCorrect);
       document.getElementById('beforeSubmitActions').classList.add('hidden');
       document.getElementById('feedbackArea').classList.remove('hidden');
+
+      const banner = document.getElementById('feedbackBanner');
+      const icon = document.getElementById('feedbackIcon');
+      const title = document.getElementById('feedbackTitle');
+      const diffBox = document.getElementById('diffContainer');
+      const noteEl = document.getElementById('feedbackNote');
+
       document.getElementById('correctFullText').textContent = item.full;
 
       if (isCorrect) {
-        spellCorrect++;
+        spellCorrectCount++;
         spellStreak++;
         if (spellStreak > spellMaxStreak) spellMaxStreak = spellStreak;
         missedIds.delete(item.id);
         saveMissedIds();
 
-        inputEl.classList.add('border-emerald-500', 'bg-emerald-50/40', 'dark:bg-emerald-950/20');
+        input.classList.add('border-emerald-500', 'bg-emerald-50/40', 'dark:bg-emerald-950/30');
         banner.className = 'p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 flex items-start gap-3';
-        document.getElementById('feedbackIcon').textContent = '✅';
-        document.getElementById('feedbackTitle').textContent = spellStreak >= 3 ? `正解！🔥 ${spellStreak}連続正解中！` : '正解！ナイスタイピング！';
-        diffContainer.classList.add('hidden');
+        icon.textContent = '✅';
+        title.textContent = '正解！完璧なスペルです';
+        diffBox.classList.add('hidden');
       } else {
         spellStreak = 0;
         missedIds.add(item.id);
-        if (!sessionMissed.some(m => m.id === item.id)) sessionMissed.push(item);
         saveMissedIds();
+        if (!sessionMissedItems.some(m => m.id === item.id)) sessionMissedItems.push(item);
 
-        inputEl.classList.add('border-rose-500', 'bg-rose-50/40', 'dark:bg-rose-950/20');
+        input.classList.add('border-rose-500', 'bg-rose-50/40', 'dark:bg-rose-950/30');
         banner.className = 'p-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100 flex items-start gap-3';
-        document.getElementById('feedbackIcon').textContent = '❌';
+        icon.textContent = '❌';
 
-        const normUser = normalizeAnswer(userRawText);
-        if (item.abbr === 'ISDN' && normUser === 'integrated service digital network') {
-          document.getElementById('feedbackTitle').textContent = '惜しい！Service に複数形の s（Services）が必要です';
-        } else if ((item.abbr === 'DoS' || item.abbr === 'DDoS') && normUser === normalizeAnswer(item.full.replace(/\s+attack$/i, ''))) {
-          document.getElementById('feedbackTitle').textContent = '惜しい！最後に attack まで書く必要があります';
+        if ((item.abbr === 'DoS' || item.abbr === 'DDoS') && !normUser.endsWith('attack')) {
+          title.textContent = '惜しい！最後に attack まで書く必要があります';
+        } else if (item.abbr === 'ISDN' && normUser === 'integrated service digital network') {
+          title.textContent = '惜しい！Service に複数形の s（Services）が必要です';
         } else {
-          document.getElementById('feedbackTitle').textContent = '惜しい！スペルを確認しよう';
+          title.textContent = '不正解（スペルを確認しよう）';
         }
 
-        const { userHtml, targetHtml } = buildCharDiff(userRawText, item.full);
-        document.getElementById('userDiffHtml').innerHTML = userHtml;
-        document.getElementById('targetDiffHtml').innerHTML = targetHtml;
-        diffContainer.classList.remove('hidden');
+        const diff = buildCharDiff(rawVal, item.full);
+        document.getElementById('userDiffHtml').innerHTML = diff.uHtml;
+        document.getElementById('targetDiffHtml').innerHTML = diff.tHtml;
+        diffBox.classList.remove('hidden');
       }
 
       if (item.note) {
@@ -875,254 +939,181 @@
         noteEl.classList.add('hidden');
       }
 
-      document.getElementById('qAccuracy').textContent = Math.round((spellCorrect / (spellIndex + 1)) * 100);
       document.getElementById('qStreak').textContent = spellStreak;
-      document.getElementById('spellProgressBar').style.width = `${((spellIndex + 1) / spellQueue.length) * 100}%`;
+      document.getElementById('qAccuracy').textContent = Math.round((spellCorrectCount / (spellIdx + 1)) * 100);
+      document.getElementById('spellProgressBar').style.width = `${((spellIdx + 1) / spellQueue.length) * 100}%`;
 
       if (ttsEnabled) speakText(item.full);
-      document.getElementById('nextBtn').textContent = spellIndex + 1 >= spellQueue.length ? '結果を見る（Enter） →' : '次の問題へ進む（Enter） →';
       setTimeout(() => document.getElementById('nextBtn').focus(), 50);
     }
 
-    function speakCurrentSpell() {
-      if (spellQueue[spellIndex]) speakText(spellQueue[spellIndex].full);
-    }
-
-    function buildCharDiff(userStr, targetStr) {
-      if (userStr === '（未入力スキップ）') {
-        return {
-          userHtml: `<span class="text-slate-400 italic">${escapeHtml(userStr)}</span>`,
-          targetHtml: `<span class="text-emerald-600 dark:text-emerald-400 font-bold">${escapeHtml(targetStr)}</span>`
-        };
-      }
-      const u = userStr, t = targetStr, m = u.length, n = t.length;
-      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          dp[i][j] = u[i - 1].toLowerCase() === t[j - 1].toLowerCase()
-            ? dp[i - 1][j - 1] + 1
-            : Math.max(dp[i - 1][j], dp[i][j - 1]);
-        }
-      }
-      let i = m, j = n;
-      const uTok = [], tTok = [];
-      while (i > 0 || j > 0) {
-        if (i > 0 && j > 0 && u[i - 1].toLowerCase() === t[j - 1].toLowerCase()) {
-          uTok.unshift({ c: u[i - 1], ok: true });
-          tTok.unshift({ c: t[j - 1], ok: true });
-          i--; j--;
-        } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
-          tTok.unshift({ c: t[j - 1], ok: false });
-          j--;
-        } else {
-          uTok.unshift({ c: u[i - 1], ok: false });
-          i--;
-        }
-      }
-      const userHtml = uTok.map(x => {
-        const ch = x.c === ' ' ? '&nbsp;' : escapeHtml(x.c);
-        return x.ok ? `<span>${ch}</span>` : `<span class="bg-rose-200 dark:bg-rose-900/80 text-rose-800 dark:text-rose-200 font-bold px-0.5 rounded underline">${ch}</span>`;
-      }).join('');
-      const targetHtml = tTok.map(x => {
-        const ch = x.c === ' ' ? '&nbsp;' : escapeHtml(x.c);
-        return x.ok ? `<span>${ch}</span>` : `<span class="bg-emerald-200 dark:bg-emerald-900/80 text-emerald-800 dark:text-emerald-200 font-bold px-0.5 rounded underline">${ch}</span>`;
-      }).join('');
-      return { userHtml, targetHtml };
+    function skipSpellQuestion() {
+      if (isSpellAnswered) return;
+      const input = document.getElementById('answerInput');
+      input.value = '（スキップ）';
+      checkSpellAnswer();
     }
 
     function nextSpellQuestion() {
-      spellIndex++;
-      if (spellIndex < spellQueue.length) {
+      spellIdx++;
+      if (spellIdx < spellQueue.length) {
         renderSpellQuestion();
       } else {
-        const names = { core: '重要単語（ノート＋基本21語）', all: '全54語（講義資料コンプリート）', missed: '苦手単語の復習' };
-        document.getElementById('resultModeLabel').textContent = `${names[spellMode]} 完了`;
-        document.getElementById('resCorrect').textContent = spellCorrect;
-        document.getElementById('resTotal').textContent = spellQueue.length;
-        document.getElementById('resRate').textContent = Math.round((spellCorrect / spellQueue.length) * 100);
-        document.getElementById('resMaxStreak').textContent = spellMaxStreak;
+        showSpellResult();
+      }
+    }
 
-        const retryBtn = document.getElementById('retryMissedBtn');
-        const missedBox = document.getElementById('sessionMissedBox');
-        if (sessionMissed.length > 0) {
-          retryBtn.classList.remove('hidden');
-          missedBox.classList.remove('hidden');
-          document.getElementById('sessionMissedList').innerHTML = sessionMissed.map(item => `
-            <div class="py-2.5 flex items-center justify-between gap-2">
-              <div>
-                <span class="font-mono font-extrabold text-indigo-600 dark:text-indigo-400 mr-2">${escapeHtml(item.abbr)}</span>
-                <span class="font-mono font-bold text-xs sm:text-sm">${escapeHtml(item.full)}</span>
-              </div>
-              <button onclick="speakText('${item.full.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-bold shrink-0">🔊</button>
-            </div>
-          `).join('');
-        } else {
-          retryBtn.classList.add('hidden');
-          missedBox.classList.add('hidden');
-        }
-        switchSpellSubView('spellResultView');
+    function showSpellResult() {
+      document.getElementById('spellQuizView').classList.add('hidden');
+      document.getElementById('spellResultView').classList.remove('hidden');
+
+      const total = spellQueue.length;
+      const rate = total === 0 ? 0 : Math.round((spellCorrectCount / total) * 100);
+      document.getElementById('resCorrect').textContent = spellCorrectCount;
+      document.getElementById('resTotal').textContent = total;
+      document.getElementById('resRate').textContent = rate;
+      document.getElementById('resMaxStreak').textContent = spellMaxStreak;
+
+      const modeLabels = { core: '重要単語（ノート＋過去問頻出25語）', all: '全54語（講義資料コンプリート）', missed: '苦手単語の復習' };
+      document.getElementById('resultModeLabel').textContent = `コース：${modeLabels[spellMode] || ''}`;
+
+      const retryBtn = document.getElementById('retryMissedBtn');
+      const missedBox = document.getElementById('sessionMissedBox');
+      if (sessionMissedItems.length > 0) {
+        retryBtn.classList.remove('hidden');
+        missedBox.classList.remove('hidden');
+        document.getElementById('sessionMissedList').innerHTML = sessionMissedItems.map(m => `
+          <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+            <span class="font-mono font-extrabold text-indigo-600 dark:text-indigo-400">${escapeHtml(m.abbr)}</span>
+            <span class="font-mono font-bold">${escapeHtml(m.full)}</span>
+          </div>
+        `).join('');
+      } else {
+        retryBtn.classList.add('hidden');
+        missedBox.classList.add('hidden');
       }
     }
 
     function openDictionary() {
-      switchSpellSubView('spellDictView');
+      document.getElementById('spellHomeView').classList.add('hidden');
+      document.getElementById('spellQuizView').classList.add('hidden');
+      document.getElementById('spellResultView').classList.add('hidden');
+      document.getElementById('spellDictView').classList.remove('hidden');
       renderDictionary();
     }
 
     function renderDictionary() {
       const q = document.getElementById('dictSearchInput').value.trim().toLowerCase();
       const filter = document.getElementById('dictFilterSelect').value;
-      const hideEng = document.getElementById('hideEnglishToggle').checked;
+      const hideEn = document.getElementById('hideEnglishToggle').checked;
 
-      const list = VOCAB_DATA.filter(item => {
+      const filtered = VOCAB_DATA.filter(item => {
         if (filter === 'core' && !item.core) return false;
         if (filter === 'missed' && !missedIds.has(item.id)) return false;
         if (!q) return true;
         return item.abbr.toLowerCase().includes(q) || item.full.toLowerCase().includes(q) || item.meaning.toLowerCase().includes(q);
       });
 
-      document.getElementById('dictCountLabel').textContent = `${list.length}件`;
-      document.getElementById('dictListContainer').innerHTML = list.map(item => `
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
-          <div class="space-y-1 flex-1 min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
+      document.getElementById('dictCountLabel').textContent = `${filtered.length}件`;
+      document.getElementById('dictListContainer').innerHTML = filtered.map(item => `
+        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
               <span class="font-mono font-extrabold text-base sm:text-lg text-indigo-600 dark:text-indigo-400">${escapeHtml(item.abbr)}</span>
-              ${item.core ? '<span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold">基本21語</span>' : ''}
+              ${item.core ? '<span class="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold">基本重要</span>' : ''}
               ${missedIds.has(item.id) ? '<span class="px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-300 text-[10px] font-bold">要復習</span>' : ''}
             </div>
-            <div onclick="this.classList.remove('blur-sm','select-none','bg-slate-200','dark:bg-slate-700')" class="font-mono font-bold text-sm sm:text-base transition cursor-pointer inline-block rounded px-1 -mx-1 break-words ${hideEng ? 'blur-sm select-none bg-slate-200 dark:bg-slate-700' : ''}">
-              ${escapeHtml(item.full)}
-            </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(item.meaning)}</p>
-            ${item.note ? `<p class="text-[11px] text-amber-600 dark:text-amber-400">💡 ${escapeHtml(item.note)}</p>` : ''}
+            <button onclick="speakText('${escapeHtml(item.full)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-bold">🔊</button>
           </div>
-          <button onclick="speakText('${item.full.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-indigo-100 text-xs font-bold">🔊</button>
+          <div onclick="this.classList.remove('blur-sm','select-none')" class="font-mono font-bold text-sm sm:text-base transition cursor-pointer ${hideEn ? 'blur-sm select-none bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded' : ''}">
+            ${escapeHtml(item.full)}
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(item.meaning)}</p>
+          ${item.note ? `<p class="text-[11px] text-amber-600 dark:text-amber-400 font-bold">💡 ${escapeHtml(item.note)}</p>` : ''}
         </div>
       `).join('');
     }
 
     // =========================================================================
-    // 2. 計算問題ドリル（5パターンランダム生成）
+    // 2. 計算問題ドリル（ランダム生成）
     // =========================================================================
     let currentCalcProblem = null;
     let isCalcAnswered = false;
-    let calcCorrectCount = 0;
+    let calcSessionScore = 0;
 
     function generateCalcProblem() {
       isCalcAnswered = false;
-      const selected = document.getElementById('calcTypeSelect').value;
+      const modeSelect = document.getElementById('calcTypeSelect').value;
       const types = ['lines', 'sampling_rate', 'sampling_period', 'baud_bitrate', 'ber'];
-      const type = selected === 'random' ? types[Math.floor(Math.random() * types.length)] : selected;
+      const chosen = modeSelect === 'random' ? types[Math.floor(Math.random() * types.length)] : modeSelect;
 
-      let p = {};
-      if (type === 'lines') {
-        const candidates = [100, 200, 500, 1000, 2000, 3000, 5000];
-        const n = candidates[Math.floor(Math.random() * candidates.length)];
-        const ans = (n * (n - 1)) / 2;
-        p = {
-          badge: '① 電話交換機なしの回線数（第1章）',
-          question: `電話機が ${n} 台あるとする。交換機を使わずにこれらすべての端末同士を直接回線で接続する場合、回線は何本必要か。`,
-          answer: ans,
-          unit: '本',
-          explain: [
-            `【公式】回線数 = n × (n - 1) ÷ 2`,
-            `【計算】${n} × (${n} - 1) ÷ 2 = ${n} × ${n - 1} ÷ 2 = ${ans.toLocaleString()} 本`,
-            `※交換機を使用する場合は ${n} 本で済むため、${(n - 1) / 2} 倍の回線が必要になります。`
-          ]
-        };
-      } else if (type === 'sampling_rate') {
-        const freqs = [3, 4, 8, 10, 16, 20];
-        const bits = [8, 12, 16];
-        const fMax = freqs[Math.floor(Math.random() * freqs.length)];
-        const bit = bits[Math.floor(Math.random() * bits.length)];
-        const fs = fMax * 2;
-        const ans = fs * bit;
-        p = {
-          badge: '② サンプリング定理と最低伝送速度（第2章）',
-          question: `帯域 0〜${fMax} kHz の音声信号を ${bit} ビットで量子化してディジタル信号に変換する際、標本化定理に従って標本化すると、必要な伝送速度は最低何 kbps か。`,
-          answer: ans,
-          unit: 'kbps',
-          explain: [
-            `【標本化定理】元の信号を完全復元するには、最高周波数（${fMax} kHz）の2倍で標本化する必要がある。`,
-            `標本化周波数 f_s = ${fMax} kHz × 2 = ${fs} kHz`,
-            `【伝送速度】${fs} kHz × ${bit} bit = ${ans} kbps`
-          ]
-        };
-      } else if (type === 'sampling_period') {
-        const patterns = [
-          { bit: 8, rateKbps: 32, fsHz: 4000, us: 250 },
-          { bit: 8, rateKbps: 64, fsHz: 8000, us: 125 },
-          { bit: 8, rateKbps: 16, fsHz: 2000, us: 500 },
-          { bit: 16, rateKbps: 64, fsHz: 4000, us: 250 },
-          { bit: 16, rateKbps: 128, fsHz: 8000, us: 125 },
-          { bit: 10, rateKbps: 50, fsHz: 5000, us: 200 }
+      let badge = '', q = '', ans = 0, unit = '', exp = '';
+
+      if (chosen === 'lines') {
+        const n = [100, 500, 1000, 2000, 5000][Math.floor(Math.random() * 5)];
+        badge = '① 電話交換機なしの回線数（第1章）';
+        q = `交換機を使わずに電話機 ${n} 台を相互接続する場合、回線は何本必要か。`;
+        ans = (n * (n - 1)) / 2;
+        unit = '本';
+        exp = `公式：n × (n - 1) ÷ 2\n計算：${n} × (${n} - 1) ÷ 2 = ${ans.toLocaleString()} 本`;
+      } else if (chosen === 'sampling_rate') {
+        const fMax = [4, 8, 10, 15, 20][Math.floor(Math.random() * 5)];
+        const bits = [8, 12, 16][Math.floor(Math.random() * 3)];
+        badge = '② サンプリング定理と伝送速度（第2章）';
+        q = `帯域 ${fMax} kHz の音声信号を ${bits} ビットでディジタル信号に変換する際、標本化定理に従って標本化すると、必要な伝送速度は最低何 kbps か。`;
+        ans = fMax * 2 * bits;
+        unit = 'kbps';
+        exp = `① 最低標本化周波数 ＝ 最高周波数 × 2 ＝ ${fMax} kHz × 2 ＝ ${fMax * 2} kHz\n② 伝送速度 ＝ ${fMax * 2} kHz × ${bits} bit ＝ ${ans} kbps`;
+      } else if (chosen === 'sampling_period') {
+        const pairs = [
+          { rate: 32, bits: 8, period: 0.00025, detail: '32,000 bps ÷ 8 bit = 4,000 Hz → 周期 T = 1 ÷ 4,000 = 0.00025 秒' },
+          { rate: 64, bits: 8, period: 0.000125, detail: '64,000 bps ÷ 8 bit = 8,000 Hz → 周期 T = 1 ÷ 8,000 = 0.000125 秒' },
+          { rate: 16, bits: 8, period: 0.0005, detail: '16,000 bps ÷ 8 bit = 2,000 Hz → 周期 T = 1 ÷ 2,000 = 0.0005 秒' },
+          { rate: 80, bits: 16, period: 0.0002, detail: '80,000 bps ÷ 16 bit = 5,000 Hz → 周期 T = 1 ÷ 5,000 = 0.0002 秒' }
         ];
-        const item = patterns[Math.floor(Math.random() * patterns.length)];
-        p = {
-          badge: '③ 伝送速度から標本化間隔の逆算（第2章）',
-          question: `音声信号を標本化して ${item.bit} ビットのディジタルデータに変換・符号化して転送したところ、伝送速度は ${item.rateKbps} kbps であった。このときの標本化間隔（周期）は何 μs（マイクロ秒）か。（※ 1秒 = 1,000,000 μs）`,
-          answer: item.us,
-          unit: 'μs',
-          explain: [
-            `① 標本化周波数 f_s を求める：`,
-            `   f_s = 伝送速度 ÷ 量子化ビット数 = ${item.rateKbps * 1000} bps ÷ ${item.bit} bit = ${item.fsHz} Hz`,
-            `② 標本化周期 T を求める：`,
-            `   T = 1 ÷ f_s = 1 ÷ ${item.fsHz} = ${1 / item.fsHz} 秒 = ${item.us} μs`
-          ]
-        };
-      } else if (type === 'baud_bitrate') {
+        const p = pairs[Math.floor(Math.random() * pairs.length)];
+        badge = '③ 標本化間隔（周期）の逆算（第2章）';
+        q = `音声を標本化して ${p.bits} ビットのディジタルデータに変換し転送したところ、伝送速度は ${p.rate} kbps であった。このとき、標本化間隔（周期）は何秒か（小数で解答）。`;
+        ans = p.period;
+        unit = '秒';
+        exp = `公式：f_s = 伝送速度 ÷ 量子化ビット数、周期 T = 1 ÷ f_s\n計算：${p.detail}`;
+      } else if (chosen === 'baud_bitrate') {
         const mods = [
-          { name: '8QAM', n: 3 },
-          { name: '16QAM', n: 4 },
-          { name: '64QAM', n: 6 },
-          { name: '256QAM', n: 8 }
+          { name: '4PSK (QPSK)', bits: 2 },
+          { name: '8QAM', bits: 3 },
+          { name: '16QAM', bits: 4 },
+          { name: '64QAM', bits: 6 }
         ];
-        const bauds = [1200, 2400, 4800, 9600, 16000, 32000];
         const m = mods[Math.floor(Math.random() * mods.length)];
-        const baud = bauds[Math.floor(Math.random() * bauds.length)];
-        const ans = baud * m.n;
-        p = {
-          badge: '④ ボーレートとビットレート（第3章）',
-          question: `ある符号を伝送する際に、${m.name} を用いて、ボーレートが ${baud} ボーであるとき、信号のビットレート（伝送速度）は何 bps か。`,
-          answer: ans,
-          unit: 'bps',
-          explain: [
-            `【変調のビット数】${m.name} は ${Math.pow(2, m.n)} = 2^${m.n} 値変調なので、1ボーあたり ${m.n} ビットを伝送できる。`,
-            `【計算】ビットレート = ${baud} ボー × ${m.n} bit = ${ans.toLocaleString()} bps（${ans / 1000} kbps）`
-          ]
-        };
+        const baud = [2400, 4800, 9600, 12000][Math.floor(Math.random() * 4)];
+        badge = '④ ボーレートとビットレート（第3章）';
+        q = `ある符号を伝送する際に、${m.name} を用いてボーレートが ${baud} ボーであるとき、ビットレート（伝送速度）は何 bps か。`;
+        ans = baud * m.bits;
+        unit = 'bps';
+        exp = `${m.name} は 2^${m.bits} 値変調なので、1ボーあたり ${m.bits} ビット伝送できる。\n計算：${baud} ボー × ${m.bits} bit ＝ ${ans.toLocaleString()} bps`;
       } else {
-        const patterns = [
-          { denom: 6000000, bps: 5000, sec: 1200 },
-          { denom: 1000000, bps: 2000, sec: 500 },
-          { denom: 3000000, bps: 5000, sec: 600 },
-          { denom: 1000000, bps: 4000, sec: 250 },
-          { denom: 2400000, bps: 8000, sec: 300 },
-          { denom: 5000000, bps: 10000, sec: 500 }
+        const berCases = [
+          { denom: 6000000, speed: 5000, sec: 1200 },
+          { denom: 3000000, speed: 5000, sec: 600 },
+          { denom: 1000000, speed: 2000, sec: 500 },
+          { denom: 4000000, speed: 8000, sec: 500 }
         ];
-        const item = patterns[Math.floor(Math.random() * patterns.length)];
-        p = {
-          badge: '⑤ BER（ビット誤り率）の応用計算（第3章）',
-          question: `BER（ビット誤り率）が 1 / ${item.denom.toLocaleString()} の回線を利用し、${item.bps} bps の伝送速度でデータを送信すると、平均で何秒に1回のビット誤りが発生するか。`,
-          answer: item.sec,
-          unit: '秒',
-          explain: [
-            `【意味】BER = 1 / ${item.denom.toLocaleString()} は、「平均 ${item.denom.toLocaleString()} ビット送るごとに1ビット誤る」ことを意味する。`,
-            `【時間計算】${item.denom.toLocaleString()} bit ÷ ${item.bps} bps = ${item.sec} 秒（${(item.sec / 60).toFixed(1)} 分）に1回`
-          ]
-        };
+        const b = berCases[Math.floor(Math.random() * berCases.length)];
+        badge = '⑤ BERと誤り発生間隔（第3章）';
+        q = `BER が 1/${b.denom} の回線を利用し、${b.speed} bps の伝送速度でデータを送信すると、平均で何秒に1回のビット誤りが発生するか。`;
+        ans = b.sec;
+        unit = '秒';
+        exp = `${b.denom.toLocaleString()} ビット送信するごとに平均1ビット誤る。\n時間 ＝ ${b.denom.toLocaleString()} bit ÷ ${b.speed} bps ＝ ${b.sec} 秒`;
       }
 
-      currentCalcProblem = p;
-      document.getElementById('calcCategoryBadge').textContent = p.badge;
-      document.getElementById('calcQuestionText').textContent = p.question;
-      document.getElementById('calcUnitLabel').textContent = p.unit;
+      currentCalcProblem = { badge, q, ans, unit, exp };
+      document.getElementById('calcCategoryBadge').textContent = badge;
+      document.getElementById('calcQuestionText').textContent = q;
+      document.getElementById('calcUnitLabel').textContent = unit;
 
       const input = document.getElementById('calcInput');
       input.value = '';
       input.disabled = false;
-      input.className = 'flex-1 px-4 py-3.5 rounded-xl text-lg sm:text-xl font-mono font-bold bg-slate-50 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 focus:border-sky-500 focus:outline-none transition';
-
       document.getElementById('calcBeforeActions').classList.remove('hidden');
       document.getElementById('calcFeedbackArea').classList.add('hidden');
       setTimeout(() => input.focus(), 50);
@@ -1130,40 +1121,36 @@
 
     function checkCalcAnswer() {
       if (isCalcAnswered || !currentCalcProblem) return;
-      const inputEl = document.getElementById('calcInput');
-      const raw = inputEl.value.trim().replace(/,/g, '');
+      const raw = document.getElementById('calcInput').value.trim().replace(/,/g, '');
       if (!raw || isNaN(Number(raw))) {
-        inputEl.focus();
+        document.getElementById('calcInput').focus();
         return;
       }
 
       isCalcAnswered = true;
-      inputEl.disabled = true;
-
-      const userVal = Number(raw);
-      const isCorrect = Math.abs(userVal - currentCalcProblem.answer) < 1e-6;
-      updateGlobalStats(isCorrect);
-
+      document.getElementById('calcInput').disabled = true;
       document.getElementById('calcBeforeActions').classList.add('hidden');
       document.getElementById('calcFeedbackArea').classList.remove('hidden');
 
+      const userNum = Number(raw);
+      const isCorrect = Math.abs(userNum - currentCalcProblem.ans) < 1e-7;
+      recordGlobalAttempt(isCorrect);
+
       const banner = document.getElementById('calcFeedbackBanner');
       if (isCorrect) {
-        calcCorrectCount++;
-        document.getElementById('calcSessionScore').textContent = calcCorrectCount;
-        inputEl.classList.add('border-emerald-500', 'bg-emerald-50/40', 'dark:bg-emerald-950/20');
+        calcSessionScore++;
+        document.getElementById('calcSessionScore').textContent = calcSessionScore;
         banner.className = 'p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 space-y-2.5';
         document.getElementById('calcFeedbackIcon').textContent = '✅';
-        document.getElementById('calcFeedbackTitle').textContent = '正解！計算バッチリです！';
+        document.getElementById('calcFeedbackTitle').textContent = '正解！計算バッチリです';
       } else {
-        inputEl.classList.add('border-rose-500', 'bg-rose-50/40', 'dark:bg-rose-950/20');
         banner.className = 'p-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100 space-y-2.5';
         document.getElementById('calcFeedbackIcon').textContent = '❌';
-        document.getElementById('calcFeedbackTitle').textContent = '不正解…公式と単位を確認しよう';
+        document.getElementById('calcFeedbackTitle').textContent = `不正解（あなたの入力：${userNum} ${currentCalcProblem.unit}）`;
       }
 
-      document.getElementById('calcCorrectAnsText').textContent = `${currentCalcProblem.answer.toLocaleString()} ${currentCalcProblem.unit}`;
-      document.getElementById('calcExplanationBox').innerHTML = currentCalcProblem.explain.map(line => `<div>${escapeHtml(line)}</div>`).join('');
+      document.getElementById('calcCorrectAnsText').textContent = `${currentCalcProblem.ans.toLocaleString()} ${currentCalcProblem.unit}`;
+      document.getElementById('calcExplanationBox').innerHTML = currentCalcProblem.exp.split('\n').map(line => `<div>${escapeHtml(line)}</div>`).join('');
       setTimeout(() => document.getElementById('calcNextBtn').focus(), 50);
     }
 
@@ -1171,91 +1158,36 @@
     // 3. OSI参照モデル 7階層トレーニング
     // =========================================================================
     const OSI_LAYERS = [
-      {
-        layer: 7,
-        name: "第7層：アプリケーション層",
-        unit: "メッセージ",
-        role: "利用者やアプリケーションに具体的な通信サービス（Web閲覧、メール送受信、ファイル転送など）を提供する。",
-        protocols: "HTTP, SMTP, FTP, SSH, DNS, DHCP",
-        devices: "ゲートウェイ、L7スイッチ"
-      },
-      {
-        layer: 6,
-        name: "第6層：プレゼンテーション層",
-        unit: "（メッセージ）",
-        role: "データの表現形式（文字コード、圧縮、暗号化など、抽象構文・転送構文）を規定する。",
-        protocols: "ASN.1",
-        devices: "—"
-      },
-      {
-        layer: 5,
-        name: "第5層：セッション層",
-        unit: "（メッセージ）",
-        role: "通信の開始・維持・終了（セッション管理）や、大量データ転送時の同期点挿入による再送制御を規定する。",
-        protocols: "SIP, SCP (Session Control Protocol)",
-        devices: "—"
-      },
-      {
-        layer: 4,
-        name: "第4層：トランスポート層",
-        unit: "セグメント(TCP) / データグラム(UDP)",
-        role: "ネットワークの端末間（エンドツーエンド）で通信エラーの検出や回復を行い、通信品質を管理する。",
-        protocols: "TCP, UDP",
-        devices: "—"
-      },
-      {
-        layer: 3,
-        name: "第3層：ネットワーク層",
-        unit: "パケット",
-        role: "異なるネットワーク間の経路選択（ルーティング）、データ中継、論理アドレッシング（IPアドレス）を規定する。",
-        protocols: "IP, ICMP, ARP, IPsec",
-        devices: "ルータ, L3スイッチ（L3SW）"
-      },
-      {
-        layer: 2,
-        name: "第2層：データリンク層",
-        unit: "フレーム",
-        role: "隣接する通信機器間の信号確立・維持・開放、MACアドレスによる識別、フレーム単位の誤り検出を規定する。",
-        protocols: "HDLC, MAC, LLC, PPP",
-        devices: "スイッチングハブ（L2SW）, ブリッジ, モデム"
-      },
-      {
-        layer: 1,
-        name: "第1層：物理層",
-        unit: "ビット",
-        role: "物理的なケーブル（CAT5e等）、コネクタ形状（RJ45）、電気信号の電圧（5V等）やビット列の伝送を規定する。",
-        protocols: "—",
-        devices: "リピータ, リピータハブ（ダムハブ）, LANケーブル, コネクタ"
-      }
+      { num: 7, name: "アプリケーション層", en: "Application Layer", unit: "メッセージ", role: "具体的な通信サービスの提供（Web閲覧、メール送受信、ファイル転送など）", examples: "HTTP, SMTP, POP3, IMAP, FTP, SSH, DNS, Mozilla Firefox" },
+      { num: 6, name: "プレゼンテーション層", en: "Presentation Layer", unit: "メッセージ", role: "データの表現形式（文字コード、圧縮、暗号化など）の規定", examples: "ASN.1, JPEG, MPEG" },
+      { num: 5, name: "セッション層", en: "Session Layer", unit: "メッセージ", role: "通信の開始・維持・終了（セッション管理）、同期点の挿入による再送制御", examples: "SIP, SCP (Session Control Protocol)" },
+      { num: 4, name: "トランスポート層", en: "Transport Layer", unit: "セグメント(TCP) / データグラム(UDP)", role: "端末間（エンドツーエンド）の通信品質管理、エラー検出と回復、ポート番号識別", examples: "TCP, UDP" },
+      { num: 3, name: "ネットワーク層", en: "Network Layer", unit: "パケット", role: "異なるネットワーク間の経路選択（ルーティング）、論理アドレス（IPアドレス）管理", examples: "IP, ICMP, ARP, IPsec ／ 機器：ルータ, L3スイッチ" },
+      { num: 2, name: "データリンク層", en: "Data Link Layer", unit: "フレーム", role: "隣接機器間の信号確立・誤り検出（CRC）、MACアドレスによる宛先識別", examples: "HDLC, MAC, PPP ／ 機器：スイッチングハブ(L2SW), ブリッジ" },
+      { num: 1, name: "物理層", en: "Physical Layer", unit: "ビット", role: "ケーブル・コネクタ形状・電気信号や光信号への変換・増幅規定", examples: "CAT5e/6, RJ45 ／ 機器：リピータ, リピータハブ（ダムハブ）" }
     ];
 
     const OSI_QUESTIONS = [
+      { type: "過去問頻出・制御区分", q: "OSI参照モデルで「下位層（第1層〜第4層）」に該当する層の主要機能（制御機能）は「データ伝送の制御」であるが、この境界となる最も上の下位層は第何層か？", ans: 4, detail: "2025年度過去問 問3(3)の出題！第1〜4層（物理〜トランスポート層）が「データ伝送の制御」、第5〜7層（上位層）が「情報伝送の制御」を担います。" },
       { type: "機器", q: "「ルータ」や「L3スイッチ」がIPアドレスを解析して経路選択を行うのは何層か？", ans: 3, detail: "ルータは第3層（ネットワーク層）でIPアドレスを見て最適な経路へパケットを中継します。" },
-      { type: "機器", q: "「スイッチングハブ（L2SW）」や「ブリッジ」がMACアドレスを識別してフレームを転送するのは何層か？", ans: 2, detail: "スイッチングハブとブリッジは第2層（データリンク層）で動作します。" },
-      { type: "機器", q: "「リピータ」や「リピータハブ（ダムハブ）」「RJ45コネクタ」が属するのは何層か？", ans: 1, detail: "電気信号の増幅や物理的なケーブル・コネクタ形状は第1層（物理層）の役割です。" },
-      { type: "データ単位", q: "データの伝送単位が「パケット」と呼ばれるのは第何層か？", ans: 3, detail: "第3層（ネットワーク層）のPDU（データ単位）はパケットです。" },
-      { type: "データ単位", q: "ヘッダとトレーラが付加された「フレーム」という単位でデータを扱うのは第何層か？", ans: 2, detail: "第2層（データリンク層）の単位はフレームです。" },
-      { type: "データ単位", q: "TCPの「セグメント」やUDPの「データグラム」という単位で通信管理を行うのは第何層か？", ans: 4, detail: "第4層（トランスポート層）ではTCPがセグメント、UDPがデータグラムという単位を使います。" },
-      { type: "プロトコル", q: "Web閲覧の「HTTP」やメール送信の「SMTP」「FTP」「SSH」が属するのは第何層か？", ans: 7, detail: "具体的な通信サービスを提供するプロトコル群は第7層（アプリケーション層）です。" },
-      { type: "プロトコル", q: "VoIPなどでセッションの開始・変更・終了を行う「SIP」や、同期点を挿入して転送やり直しを行う「SCP」は何層か？", ans: 5, detail: "講義の例題5.1(2)にもある通り、SCPやSIPは第5層（セッション層）です。" },
-      { type: "プロトコル", q: "文字コードや抽象構文・転送構文（ASN.1など）のデータ表現形式を規定するのは第何層か？", ans: 6, detail: "データ表現形式の変換・規定は第6層（プレゼンテーション層）です。" },
-      { type: "プロトコル", q: "ネットワーク層でIPパケットの暗号化を行うプロトコル「IPsec」が動作するのは第何層か？", ans: 3, detail: "応用情報技術者試験の過去問例にも出た通り、IPsecは第3層（ネットワーク層）で暗号化を行います。" },
-      { type: "役割", q: "「ネットワークの端末間で通信エラーの検出や回復の機能を持ち、高品質なデータ伝送を保証する（TCPなど）」のは第何層か？", ans: 4, detail: "例題5.1(1)の出題内容。エンドツーエンドの信頼性確保は第4層（トランスポート層）です。" },
-      { type: "プロトコル", q: "ビット単位の伝送制御手順である「HDLC」や「MACアドレス制御」が属するのは第何層か？", ans: 2, detail: "HDLCやMAC/LLCは第2層（データリンク層）のプロトコルです。" }
+      { type: "機器", q: "「スイッチングハブ（L2SW）」や「ブリッジ」がMACアドレスを識別してフレームを転送するのは何層か？", ans: 2, detail: "スイッチングハブとブリッジは第2層（データリンク層）でMACアドレスを識別して動作します。" },
+      { type: "機器", q: "「リピータ」や「リピータハブ（ダムハブ）」が電気信号を増幅・再生して全ポートに流すのは何層か？", ans: 1, detail: "リピータやリピータハブはアドレスを見ず電気信号のみを扱うため、第1層（物理層）の機器です。" },
+      { type: "データ単位", q: "データの呼び方が「フレーム（ヘッダ＋パケット＋トレーラ）」となるのは何層か？", ans: 2, detail: "第2層（データリンク層）のデータ単位は「フレーム」です。" },
+      { type: "データ単位", q: "データの呼び方が「パケット」となるのは何層か？", ans: 3, detail: "第3層（ネットワーク層）のデータ単位は「パケット」です。" },
+      { type: "データ単位", q: "TCPでは「セグメント」、UDPでは「データグラム」と呼ばれるデータ単位を扱うのは何層か？", ans: 4, detail: "第4層（トランスポート層）ではTCPがセグメント、UDPがデータグラムという単位で扱います。" },
+      { type: "データ単位", q: "データを「ビット」列（電圧や光の信号）として物理媒体に流すのは何層か？", ans: 1, detail: "第1層（物理層）のデータ単位は「ビット」です。" },
+      { type: "プロトコル", q: "HTTP、SMTP、FTP、SSH などの具体的な通信サービスを提供するプロトコルが属するのは何層か？", ans: 7, detail: "第7層（アプリケーション層）はユーザに直接具体的な通信サービスを提供します。" },
+      { type: "プロトコル", q: "ファイル転送の途中に「同期点」を挿入し、エラー時に同期点からやり直す制御や、SIPが属するのは何層か？", ans: 5, detail: "例題5.1の出題！同期点の挿入（SCP）やセッション管理（SIP）は第5層（セッション層）の役割です。" },
+      { type: "プロトコル", q: "TCP や UDP が属し、端末間の通信管理・エラー回復を担うのは何層か？", ans: 4, detail: "第4層（トランスポート層）はエンドツーエンドの通信管理を担います。" },
+      { type: "プロトコル", q: "IPv6通信などでネットワーク層レベルの暗号化を行う「IPsec」や、IP・ICMP・ARP が属するのは何層か？", ans: 3, detail: "応用情報過去問でも出題！IPsec や IP, ICMP, ARP は第3層（ネットワーク層）で動作します。" },
+      { type: "役割", q: "文字コードやデータ圧縮、抽象構文（ASN.1）などの「データ表現形式」を規定するのは何層か？", ans: 6, detail: "第6層（プレゼンテーション層）はデータの表現形式を規定します。" },
+      { type: "物理規格", q: "LANケーブルのカテゴリ（CAT5e）やコネクタ形状（RJ45）、電圧レベルなどを規定するのは何層か？", ans: 1, detail: "ケーブルやコネクタの物理的仕様は第1層（物理層）で規定されます。" }
     ];
 
-    let osiQueue = [];
-    let osiIndex = 0;
+    let osiPool = [];
+    let osiIdx = 0;
     let currentOsiQuestion = null;
-    let isOsiAnswered = false;
     let osiScore = 0;
-
-    function initOsiModule() {
-      osiQueue = shuffleArray(OSI_QUESTIONS);
-      osiIndex = 0;
-      renderOsiAccordion();
-      nextOsiQuestion();
-    }
 
     function switchOsiSub(sub) {
       const isQuiz = sub === 'quiz';
@@ -1269,257 +1201,160 @@
         : 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition';
     }
 
-    function nextOsiQuestion() {
-      if (osiIndex >= osiQueue.length) {
-        osiQueue = shuffleArray(OSI_QUESTIONS);
-        osiIndex = 0;
-      }
-      isOsiAnswered = false;
-      currentOsiQuestion = osiQueue[osiIndex++];
-      document.getElementById('osiQTypeBadge').textContent = `出題テーマ：${currentOsiQuestion.type}`;
-      document.getElementById('osiQuestionText').textContent = currentOsiQuestion.q;
-      document.getElementById('osiFeedbackArea').classList.add('hidden');
-
-      document.getElementById('osiLayerButtons').innerHTML = OSI_LAYERS.map(l => `
-        <button onclick="answerOsi(${l.layer})" id="osiBtn-${l.layer}" class="w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/70 hover:border-violet-500 hover:bg-violet-50/50 dark:hover:bg-violet-950/40 font-bold text-xs sm:text-sm flex items-center justify-between transition">
-          <span>${escapeHtml(l.name)}</span>
-          <span class="text-[11px] font-mono text-slate-400">Layer ${l.layer}</span>
-        </button>
-      `).join('');
-    }
-
-    function answerOsi(selectedLayer) {
-      if (isOsiAnswered) return;
-      isOsiAnswered = true;
-      const isCorrect = selectedLayer === currentOsiQuestion.ans;
-      updateGlobalStats(isCorrect);
-
-      OSI_LAYERS.forEach(l => {
-        const btn = document.getElementById(`osiBtn-${l.layer}`);
-        btn.disabled = true;
-        if (l.layer === currentOsiQuestion.ans) {
-          btn.className = 'w-full text-left px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-100 font-extrabold text-xs sm:text-sm flex items-center justify-between';
-        } else if (l.layer === selectedLayer && !isCorrect) {
-          btn.className = 'w-full text-left px-4 py-3 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-100 font-bold text-xs sm:text-sm flex items-center justify-between';
-        } else {
-          btn.classList.add('opacity-50');
-        }
-      });
-
-      const banner = document.getElementById('osiFeedbackBanner');
-      if (isCorrect) {
-        osiScore++;
-        document.getElementById('osiScoreCount').textContent = osiScore;
-        banner.className = 'p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 space-y-1.5';
-        document.getElementById('osiFeedbackTitle').textContent = '✅ 正解！';
-      } else {
-        banner.className = 'p-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100 space-y-1.5';
-        document.getElementById('osiFeedbackTitle').textContent = `❌ 不正解（正解は 第${currentOsiQuestion.ans}層）`;
-      }
-      document.getElementById('osiFeedbackDetail').textContent = currentOsiQuestion.detail;
-      document.getElementById('osiFeedbackArea').classList.remove('hidden');
+    function initOsiModule() {
+      osiPool = shuffleArray(OSI_QUESTIONS);
+      osiIdx = 0;
+      renderOsiAccordion();
+      renderOsiQuestion();
     }
 
     function renderOsiAccordion() {
       document.getElementById('osiAccordionList').innerHTML = OSI_LAYERS.map(l => `
-        <details class="group bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm" open>
-          <summary class="px-4 py-3.5 cursor-pointer select-none flex items-center justify-between font-bold text-sm sm:text-base bg-slate-50/70 dark:bg-slate-800/80">
-            <div class="flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-violet-600 text-white font-mono text-xs flex items-center justify-center font-extrabold">L${l.layer}</span>
-              <span>${escapeHtml(l.name)}</span>
+        <details class="group bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+          <summary class="p-4 flex items-center justify-between cursor-pointer select-none">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 font-mono font-extrabold text-xs flex items-center justify-center">L${l.num}</span>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base">第${l.num}層：${l.name}</div>
+                <div class="text-[11px] font-mono text-slate-400">${l.en} ｜ 単位：${l.unit}</div>
+              </div>
             </div>
-            <span class="text-xs font-mono px-2 py-0.5 rounded bg-violet-50 dark:bg-violet-950 text-violet-600 dark:text-violet-300">${escapeHtml(l.unit)}</span>
+            <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
           </summary>
-          <div class="p-4 text-xs sm:text-sm space-y-2 border-t border-slate-100 dark:border-slate-700">
-            <p class="text-slate-700 dark:text-slate-200"><strong>役割：</strong>${escapeHtml(l.role)}</p>
-            <p class="text-slate-600 dark:text-slate-300 font-mono"><strong>プロトコル：</strong>${escapeHtml(l.protocols)}</p>
-            <p class="text-slate-600 dark:text-slate-300"><strong>代表的機器：</strong>${escapeHtml(l.devices)}</p>
+          <div class="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-700 text-xs sm:text-sm space-y-1.5 bg-slate-50/60 dark:bg-slate-900/40">
+            <div><span class="font-bold text-violet-600 dark:text-violet-400">主な役割：</span>${l.role}</div>
+            <div><span class="font-bold text-violet-600 dark:text-violet-400">代表例・機器：</span><span class="font-mono">${l.examples}</span></div>
           </div>
         </details>
       `).join('');
     }
 
+    function renderOsiQuestion() {
+      if (osiIdx >= osiPool.length) {
+        osiPool = shuffleArray(OSI_QUESTIONS);
+        osiIdx = 0;
+      }
+      currentOsiQuestion = osiPool[osiIdx];
+      document.getElementById('osiQTypeBadge').textContent = `出題タイプ：${currentOsiQuestion.type}`;
+      document.getElementById('osiQuestionText').textContent = currentOsiQuestion.q;
+      document.getElementById('osiFeedbackArea').classList.add('hidden');
+
+      document.getElementById('osiLayerButtons').innerHTML = OSI_LAYERS.map(l => `
+        <button onclick="checkOsiAnswer(${l.num}, this)" class="osi-choice-btn w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/60 hover:border-violet-500 transition flex items-center justify-between">
+          <span class="font-bold text-xs sm:text-sm"><span class="font-mono text-violet-600 dark:text-violet-400 mr-2">第${l.num}層</span>${l.name}</span>
+          <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">${l.en}</span>
+        </button>
+      `).join('');
+    }
+
+    function checkOsiAnswer(selectedNum, btnEl) {
+      const buttons = document.querySelectorAll('.osi-choice-btn');
+      buttons.forEach(b => b.disabled = true);
+
+      const isCorrect = selectedNum === currentOsiQuestion.ans;
+      recordGlobalAttempt(isCorrect);
+
+      const banner = document.getElementById('osiFeedbackBanner');
+      if (isCorrect) {
+        osiScore++;
+        document.getElementById('osiScoreCount').textContent = osiScore;
+        btnEl.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60');
+        banner.className = 'p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 space-y-1.5';
+        document.getElementById('osiFeedbackTitle').textContent = '✅ 正解！';
+      } else {
+        btnEl.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60');
+        const ansLayer = OSI_LAYERS.find(l => l.num === currentOsiQuestion.ans);
+        banner.className = 'p-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100 space-y-1.5';
+        document.getElementById('osiFeedbackTitle').textContent = `❌ 不正解（正解は 第${ansLayer.num}層：${ansLayer.name}）`;
+      }
+
+      document.getElementById('osiFeedbackDetail').textContent = currentOsiQuestion.detail;
+      document.getElementById('osiFeedbackArea').classList.remove('hidden');
+    }
+
+    function nextOsiQuestion() {
+      osiIdx++;
+      renderOsiQuestion();
+    }
+
     // =========================================================================
-    // 4. 一問一答・穴埋め＆比較演習（第1章〜第7章）
+    // 4. 一問一答・穴埋め＆重要比較（第1章〜第7章）
     // =========================================================================
     const QA_QUESTIONS = [
-      {
-        ch: "第2章 ディジタル化",
-        q: "アナログ信号をディジタル信号に変換する際の一般的な処理手順の正しい順序はどれか？",
-        choices: ["標本化 → 量子化 → 符号化", "量子化 → 標本化 → 符号化", "符号化 → 標本化 → 量子化", "標本化 → 符号化 → 量子化"],
-        ans: 0,
-        exp: "連続量を時間的に離散化する「標本化（サンプリング）」→ 大きさ（振幅）を離散化する「量子化」→ 0と1の符号列にする「符号化（エンコード）」の順で行います。"
-      },
-      {
-        ch: "第2章 ディジタル化",
-        q: "情報理論の父と呼ばれ、1940年代にコミュニケーションモデルを考案し、標本化定理にも名を残す学者は誰か？",
-        choices: ["クロード・シャノン", "ジョン・フォン・ノイマン", "サミュエル・モールス", "グラハム・ベル"],
-        ans: 0,
-        exp: "クロード・エルウッド・シャノン（Claude Elwood Shannon）は情報理論の考案者で、ナイキスト・シャノンの標本化定理でも知られます。"
-      },
-      {
-        ch: "第3章 アナログ変調",
-        q: "AMラジオ放送に用いられ、信号の大きさに合わせて搬送波の振幅を変化させるため電気雑音の影響を受けやすい変調方式は？",
-        choices: ["振幅変調（AM）", "周波数変調（FM）", "位相変調（PM）", "直交周波数分割多重（OFDM）"],
-        ans: 0,
-        exp: "振幅変調（Amplitude Modulation）は雑音の影響を受けやすいのに対し、周波数変調（FM）は雑音の直接影響を受けにくく高品質な伝送が可能です。"
-      },
-      {
-        ch: "第4章 ディジタル交換技術",
-        q: "端末と端末を接続すると通信終了まで伝送路を占有し、遅延が少なく音声通話に向いているがデータ通信には効率が悪い方式は？",
-        choices: ["回線交換方式", "パケット交換方式", "バーチャルサーキット形式", "データグラム形式"],
-        ans: 0,
-        exp: "例題4.1の空欄①。回線交換は通信終了まで回線を占有するため、無音区間でも回線が使われデータ通信には効率が悪くなります。"
-      },
-      {
-        ch: "第4章 ディジタル交換技術",
-        q: "パケット交換方式のうち、あらかじめ論理的な通信路を設定して順序保証や品質保証を行う形式はどれか？",
-        choices: ["バーチャルサーキット形式（仮想回線形式）", "データグラム形式", "回線交換形式", "トークンパッシング形式"],
-        ans: 0,
-        exp: "演習4.2の重要ポイント。バーチャルサーキット形式は品質保証あり、データグラム形式はパケットごとに独立して経路選択し品質保証なしです。"
-      },
-      {
-        ch: "第5章 通信プロトコル",
-        q: "電子メールをスマートフォンで受信する際、メールサーバとの通信をメール本文を含めて暗号化するプロトコルはどれか？",
-        choices: ["IMAPS", "APOP", "POP3", "SMTP Submission"],
-        ans: 0,
-        exp: "第4回スライドの応用情報過去問例。IMAPS（IMAP over SSL/TLS）は通信経路全体を暗号化します。APOPはパスワード認証のみ暗号化します。"
-      },
-      {
-        ch: "第5章 Windowsコマンド",
-        q: "Windowsのコマンドプロンプトで、自PCのIPアドレスやMACアドレス（物理アドレス）などの詳細設定を確認するコマンドは？",
-        choices: ["ipconfig /all", "ping", "tracert", "nslookup"],
-        ans: 0,
-        exp: "ipconfig /all でMACアドレスやIPアドレスを確認できます。pingは疎通確認、tracertは経路確認、nslookupはDNS確認です。"
-      },
-      {
-        ch: "第6章 データリンク制御",
-        q: "ベーシック手順と比較した「HDLC手順」の特徴として正しいものはどれか？",
-        choices: ["全二重通信が可能で、CRC（巡回冗長検査）による強力な誤り制御を行う", "半二重（一方向）のみで、1ブロックごとに応答確認が必要", "キャラクタ単位の伝送で、最小単位が7ビットに固定されている", "パリティビットの付加のみで誤り検出を行う"],
-        ans: 0,
-        exp: "演習6.2の比較問題。HDLCは両方向同時（全二重）・任意長ビット伝送・複数フレームまとめて確認（高速）・CRC採用が特徴です。"
-      },
-      {
-        ch: "第6章 アクセスネットワーク",
-        q: "ISDNの基本インタフェース（2B+D）において、BチャネルとDチャネルの通信速度と本数の正しい組み合わせはどれか？",
-        choices: ["64 kbpsのBチャネルが2本、16 kbpsのDチャネルが1本", "16 kbpsのBチャネルが2本、64 kbpsのDチャネルが1本", "64 kbpsのBチャネルが1本、16 kbpsのDチャネルが2本", "1.5 MbpsのBチャネルが2本、64 kbpsのDチャネルが1本"],
-        ans: 0,
-        exp: "演習6.3の穴埋め問題。ISDN基本インタフェースは 64kbps×2（情報用Bチャネル）＋ 16kbps×1（呼制御・パケット用Dチャネル）の「2B+D」です。"
-      },
-      {
-        ch: "第6章 アクセスネットワーク",
-        q: "光ファイバアクセス（FTTH）で、局側とユーザ側の間に光スプリッタを置いて1本の光ファイバを複数ユーザで共有する構成は？",
-        choices: ["PON（PDS：Passive Double Star）", "SS（Single Star）", "ADSL", "CATV"],
-        ans: 0,
-        exp: "現在のFTTHでは、光スプリッタで分岐して時分割多重を行うPON（Passive Optical Network / PDS構成）が主流です。"
-      },
-      {
-        ch: "第7章 LAN伝送メディア",
-        q: "ツイストペアケーブルのうち、外部からの電磁ノイズを防ぐ金属シールドが施されており、10GBASE-Tなどで使われるものは？",
-        choices: ["STPケーブル", "UTPケーブル", "同軸ケーブル", "シングルモード光ファイバ"],
-        ans: 0,
-        exp: "STP（Shielded Twisted Pair）はシールドありでノイズに強く、UTP（Unshielded）はシールドなしで一般家庭やオフィスで広く使われます。"
-      },
-      {
-        ch: "第7章 LAN間接続",
-        q: "リピータハブ（ダムハブ）とスイッチングハブ（L2SW）の違いとして正しいものはどれか？",
-        choices: ["スイッチングハブはMACアドレステーブルを学習し、宛先ポートのみにデータを転送する", "リピータハブはIPアドレスを解析して宛先ポートのみに転送する", "スイッチングハブは受信したデータをすべてのポートに無条件で転送する", "どちらもOSI参照モデルの第3層（ネットワーク層）で動作する"],
-        ans: 0,
-        exp: "演習7.2・7.4の重要テーマ。リピータハブ（第1層）は全ポートへ転送するため衝突が起きやすく、スイッチングハブ（第2層）は宛先ポートのみに転送します。"
-      },
-      {
-        ch: "第7章 アクセス制御方式",
-        q: "有線LAN（イーサネット）で使われるアクセス制御方式「CSMA/CD」が、ネットワークの長距離化に適さない理由は？",
-        choices: ["ケーブルが長いと信号の伝搬遅延が大きくなり、衝突の検出に時間がかかって効率が低下するため", "無線電波の減衰が激しくなりアクセスポイントに届かなくなるため", "MACアドレスのビット数が足りなくなるため", "送信前に必ずトークンを取得する待ち時間が発生するため"],
-        ans: 0,
-        exp: "演習7.1の考察問題。CSMA/CDは衝突（Collision）を検出（Detection）する方式のため、距離が長いと衝突検知が遅れ通信効率が大幅に落ちます。"
-      },
-      {
-        ch: "第7章 無線LAN",
-        q: "無線LAN規格（IEEE 802.11）のうち、「5 GHz帯のみ」を使用する規格の組み合わせはどれか？",
-        choices: ["802.11a と 802.11ac", "802.11b と 802.11g", "802.11n と 802.11ax", "802.11b と 802.11ac"],
-        ans: 0,
-        exp: "2.4GHzのみは b, g / 5GHzのみは a, ac / 両対応は n (Wi-Fi 4), ax (Wi-Fi 6) です。"
-      },
-      {
-        ch: "第7章 無線LANセキュリティ",
-        q: "無線LANのセキュリティ（暗号化方式）のうち、脆弱性が発見されており現在使用すべきでない（×）ものの組み合わせは？",
-        choices: ["WEP と WPA", "WPA2 と WPA3", "WPA3-Personal と WPA2", "AES と WPA3"],
-        ans: 0,
-        exp: "WEPと初期のWPAは解読リスクがあるため非推奨（×）で、現在はWPA2やWPA3を使用します。"
-      },
-      {
-        ch: "セキュリティ時事",
-        q: "専門知識がない攻撃者でも料金を支払えばランサムウェア攻撃を実行できる犯罪ビジネスモデルは？",
-        choices: ["RaaS（Ransomware as a Service）", "eKYC（electronic Know Your Customer）", "FQDN（Fully Qualified Domain Name）", "CSMA/CA"],
-        ans: 0,
-        exp: "アサヒグループやアスクルのシステム障害などの解説で取り上げられた、ランサムウェアをサービスとして提供するRaaSが問題化しています。"
-      }
+      { ch: "第1章 歴史", q: "1837年に電信（符号伝送）を発明したアメリカの発明家は誰か？", choices: ["モールス", "ベル", "マルコーニ", "シャノン"], ans: 0, exp: "1837年にモールスが電信を発明し、1876年にベルが電話機（音声伝送）を発明しました。" },
+      { ch: "第1章 歴史", q: "1945年にストアードプログラム方式を提唱し、現在のコンピュータの基本構成の由来となった人物は誰か？", choices: ["ジョン・フォン・ノイマン", "クロード・シャノン", "エミール・ボドー", "ティム・バーナーズ＝リー"], ans: 0, exp: "ジョン・フォン・ノイマンによる提唱から「ノイマン型コンピュータ」と呼ばれます。" },
+      { ch: "第2章 ディジタル化", q: "アナログ信号をディジタル信号に変換する一般的な3つの処理手順の正しい順序はどれか？", choices: ["標本化 → 量子化 → 符号化", "量子化 → 標本化 → 符号化", "符号化 → 標本化 → 量子化", "標本化 → 符号化 → 量子化"], ans: 0, exp: "時間軸を離散化する「標本化（サンプリング）」→ 大きさ軸を離散化する「量子化」→ 0/1に割り当てる「符号化」の順です。" },
+      { ch: "第3章 伝送技術", q: "アナログ変調方式のうち、信号の大きさに合わせて搬送波の「振幅」を変化させ、電気雑音の影響を受けやすい方式はどれか？", choices: ["振幅変調（AM）", "周波数変調（FM）", "位相変調（PM）", "パルス符号変調（PCM）"], ans: 0, exp: "AMラジオなどに使われる振幅変調（AM）は電気雑音の影響を受けやすく、FMは雑音に強い特徴があります。" },
+      { ch: "第3章 伝送技術", q: "ディジタル信号をそのまま電気信号に変換する伝送方式（NRZ, RZ, AMI, マンチェスタ方式など）を何と呼ぶか？", choices: ["ベースバンド方式", "ブロードバンド方式", "多値変調方式", "スペクトラム拡散方式"], ans: 0, exp: "ディジタル信号をそのままパルス波形等の電気信号に変換する方式を「ベースバンド方式」と呼びます。" },
+      { ch: "第4章 交換技術", q: "通信を開始してから終了するまで端末間の通信チャネル（伝送路）を占有し、音声通話に向いている交換方式はどれか？", choices: ["回線交換方式", "パケット交換方式", "データグラム方式", "蓄積交換方式"], ans: 0, exp: "回線交換方式は遅延が少なく品質が安定していますが、無音時も回線を占有するためデータ通信には効率が悪いです。" },
+      { ch: "第4章 交換技術", q: "パケット交換方式のうち、事前に仮想回線を設定してパケットの順序や品質を保証する形式はどれか？", choices: ["バーチャルサーキット形式", "データグラム形式", "回線交換形式", "ベーシック手順"], ans: 0, exp: "パケット交換には、品質保証・順序保証ありの「バーチャルサーキット形式」と、品質保証なしの「データグラム形式」があります。" },
+      { ch: "第6章 アクセス網", q: "ユーザ端末（宅内）と最寄りの通信事業者収容局とをつなぐアクセスネットワークの別名は何か？", choices: ["ラストワンマイル", "バックボーン", "イントラネット", "ゲートウェイ"], ans: 0, exp: "加入者宅と最寄り局舎を結ぶ区間は「ラストワンマイル」とも呼ばれます。" },
+      { ch: "第6章 アクセス網", q: "演習6.3：ISDNの基本インターフェース「2B+D」において、DチャネルとBチャネルの通信速度の正しい組み合わせはどれか？", choices: ["Dチャネル：16 kbps ／ Bチャネル：64 kbps", "Dチャネル：64 kbps ／ Bチャネル：16 kbps", "Dチャネル：32 kbps ／ Bチャネル：64 kbps", "Dチャネル：16 kbps ／ Bチャネル：128 kbps"], ans: 0, exp: "ISDN基本インタフェースは、情報用Bチャネル（64kbps）×2本 ＋ 呼制御・パケット用Dチャネル（16kbps）×1本です。" },
+      { ch: "第6章 アクセス網", q: "ベーシック手順と比較したときの「HDLC手順」の特徴として正しいものはどれか？", choices: ["全二重通信が可能で、CRCによる強力な誤り検出と複数フレーム一括確認で高速化できる", "半二重通信のみで、1ブロックごとに必ず応答確認を行う", "キャラクタ単位の伝送のみで、パリティビットだけで誤り判定を行う", "電話局からの距離が離れるほど伝送速度が低下する"], ans: 0, exp: "HDLC手順は全二重・任意長ビット転送・複数フレームまとめて応答確認・CRC（巡回冗長検査）採用が特徴です。" },
+      { ch: "第6章 アクセス網", q: "ADSLに関する説明として正しいものはどれか？", choices: ["既存の電話回線を利用するため、電話局（収容局）からの距離に応じて伝送速度が低下する", "光ファイバを各家庭まで直接引き込む方式である", "上りと下りの通信速度が完全に対称である", "同軸ケーブルを用いてテレビ放送と同時に通信する"], ans: 0, exp: "ADSLはメタリック電話線を使うため、局舎からの距離が遠いほど減衰し速度が低下します（最大5〜10km程度）。" },
+      { ch: "第7章 LAN", q: "イーサネット規格「1000BASE-T」や「100BASE-TX」などで、一般家庭や企業で標準的に使われるケーブルカテゴリはどれか？", choices: ["UTP カテゴリ5e（またはカテゴリ6）", "カテゴリ3", "同軸ケーブル", "カテゴリ8（専用GG-45）"], ans: 0, exp: "100BASE-TX / 1000BASE-T（最大100m）では UTP カテゴリ5e が標準的に使用されます。" },
+      { ch: "第7章 LAN", q: "現在のイーサネット（LAN）で最も主流となっている、中央にハブやスイッチを置いて放射状に接続するトポロジはどれか？", choices: ["スター型", "バス型", "リング型", "メッシュ型"], ans: 0, exp: "LANのトポロジは「バス型」「リング型」「スター型」の3種類があり、現在は障害切り分けが容易なスター型が主流です。" },
+      { ch: "第7章 LAN", q: "演習7.1：有線LANのアクセス制御方式「CSMA/CD」がネットワークの長距離化に適さない理由はどれか？", choices: ["距離が長くなると信号の伝搬遅延が増え、衝突（コリジョン）の検出に時間がかかり効率が落ちるため", "無線電波が届かなくなるため", "MACアドレスが48ビットしかないため", "IPアドレスが枯渇するため"], ans: 0, exp: "CSMA/CDは送信中に衝突を検出（Detection）する方式のため、距離が長いと衝突検出までの時間が増大し効率が低下します。" },
+      { ch: "第7章 LAN", q: "無線LANの規格のうち、障害物に強いが電子レンジ等と電波干渉しやすい「2.4 GHz帯」のみを使用する規格はどれか？", choices: ["IEEE 802.11b / 802.11g", "IEEE 802.11a / 802.11ac", "IEEE 802.11ax のみ", "IEEE 802.3"], ans: 0, exp: "2.4GHz帯のみは 11b と 11g、5GHz帯のみは 11a と 11ac（Wi-Fi 5）、両対応は 11n（Wi-Fi 4）と 11ax（Wi-Fi 6）です。" },
+      { ch: "第7章 LAN", q: "Windowsのコマンドプロンプトで、自PCのIPアドレスやMACアドレス（物理アドレス）などのネットワーク設定を確認するコマンドはどれか？", choices: ["ipconfig /all", "ping", "tracert", "nslookup"], ans: 0, exp: "ipconfig /all でMACアドレスやIP・DNS設定を確認できます。pingは疎通確認、tracertは経路確認、nslookupはDNS確認です。" },
+      { ch: "セキュリティ", q: "攻撃ツールをサービスとして提供し、専門知識がなくてもランサムウェア攻撃を実行できるようにする仕組みを何と呼ぶか？", choices: ["RaaS（Ransomware as a Service）", "eKYC", "CSMA/CA", "DHCP"], ans: 0, exp: "第4回講義のアサヒグループの事案等で紹介された RaaS（Ransomware as a Service）が近年大きな脅威となっています。" },
+      { ch: "セキュリティ", q: "ドコモ口座の不正利用事案などの対策として導入された、スマートフォン等で顔写真付き本人確認書類と容貌を照合するオンライン本人確認を何と呼ぶか？", choices: ["eKYC", "RaaS", "WEP", "FDDI"], ans: 0, exp: "eKYC（electronic Know Your Customer）はオンライン完結型の本人確認技術です。" }
     ];
 
     const COMPARE_CARDS = [
       {
-        title: "1. リピータハブ（ダムハブ） vs スイッチングハブ（L2SW）",
-        tag: "演習7.2 / 第1層 vs 第2層",
-        leftTitle: "リピータハブ（第1層：物理層）",
-        leftPoints: ["受信した電気信号を増幅して全ポートに転送", "複数端末が同時送信すると衝突（コリジョン）が発生", "セキュリティ面でも他端末にフレームが届く"],
-        rightTitle: "スイッチングハブ（第2層：データリンク層）",
-        rightPoints: ["MACアドレステーブルを自動学習", "宛先MACアドレスに対応するポートのみに転送", "衝突が減り通信効率と安全性が向上"]
+        title: "① リピータハブ（ダムハブ） vs スイッチングハブ（L2SW）",
+        tag: "演習7.2・過去問頻出",
+        leftTitle: "リピータハブ（ダムハブ）",
+        leftPoints: ["OSI第1層（物理層）で動作", "MACアドレスを識別しない", "受信データを全ポートへ一斉転送（衝突が起きやすい）"],
+        rightTitle: "スイッチングハブ（L2SW）",
+        rightPoints: ["OSI第2層（データリンク層）で動作", "MACアドレステーブルを学習・保持", "宛先MACアドレスに対応するポートのみに転送"]
       },
       {
-        title: "2. 回線交換方式 vs パケット交換方式",
-        tag: "演習4.1 / 第4章",
-        leftTitle: "回線交換方式（従来の固定電話など）",
-        leftPoints: ["通信終了まで伝送路を1対1で占有", "遅延が少なく品質が安定（音声通話向き）", "無音時も回線を占有するため伝送効率が悪い"],
-        rightTitle: "パケット交換方式（インターネットなど）",
-        rightPoints: ["データを小さなパケットに分割・蓄積して多重送信", "1本の回線を複数人で共有でき利用効率が高い", "混雑時に遅延やパケットロスが起きることがある"]
+        title: "② 回線交換方式 vs パケット交換方式",
+        tag: "演習4.1・第3回目標",
+        leftTitle: "回線交換方式",
+        leftPoints: ["通信終了まで伝送路を占有", "遅延が少なくリアルタイム性に優れる（音声通話向き）", "無音時も回線を占有するため伝送効率が悪い"],
+        rightTitle: "パケット交換方式",
+        rightPoints: ["データを小さなパケットに分割し蓄積・多重化", "1本の伝送路を複数通信で共有し効率が高い（データ通信向き）", "混雑時に遅延やパケットロスが発生することがある"]
       },
       {
-        title: "3. バーチャルサーキット形式 vs データグラム形式",
-        tag: "演習4.2 / パケット交換の2方式",
-        leftTitle: "バーチャルサーキット形式（仮想回線）",
-        leftPoints: ["通信前に論理的な仮想回線を設定", "すべてのパケットが同じ経路を順番通りに通る", "順序保証・品質保証（QoS）あり"],
-        rightTitle: "データグラム形式（IPなど）",
-        rightPoints: ["事前の接続確立なしでパケットごとに独立送信", "ルータが都度経路を選択するため到着順が前後しうる", "品質保証なし（ベストエフォート型）"]
+        title: "③ バーチャルサーキット形式 vs データグラム形式",
+        tag: "演習4.2・第4章",
+        leftTitle: "バーチャルサーキット形式",
+        leftPoints: ["通信前に論理的な仮想回線を設定", "全パケットが同じ経路を通り順序が保証される", "品質保証あり（制御が複雑）"],
+        rightTitle: "データグラム形式",
+        rightPoints: ["事前設定なしでパケットごとに独立して経路選択", "到着順序が入れ替わることがある", "品質保証なし（現在のインターネット・IPの基本）"]
       },
       {
-        title: "4. ベーシック手順 vs HDLC手順",
-        tag: "演習6.2 / 第6章データリンク制御",
-        leftTitle: "ベーシック手順（1972年ISO標準化）",
-        leftPoints: ["半二重通信（一方向のみ）", "キャラクタ単位（最小7ビット）", "1ブロック毎に応答確認が必要・パリティチェック"],
-        rightTitle: "HDLC手順（High-level Data Link Control）",
-        rightPoints: ["全二重通信（両方向同時伝送）が可能", "ビット単位で任意の長さのデータを転送可能", "複数フレームまとめて確認（高速）・CRC誤り検出"]
+        title: "④ ベーシック手順 vs HDLC手順",
+        tag: "演習6.2・第6章",
+        leftTitle: "ベーシック手順",
+        leftPoints: ["半二重通信（一方向ずつ伝送）", "キャラクタ単位（7ビット単位等）", "1ブロックごとに応答確認・パリティチェックのみ"],
+        rightTitle: "HDLC手順",
+        rightPoints: ["全二重通信（両方向同時伝送が可能）", "ビット単位で任意の長さのデータを転送可能", "複数フレームまとめて確認（高速）・CRCによる強力な誤り検出"]
       },
       {
-        title: "5. CSMA/CD（有線LAN） vs CSMA/CA（無線LAN）",
-        tag: "演習7.1 / 第7章アクセス制御",
-        leftTitle: "CSMA/CD（Collision Detection：衝突検出）",
-        leftPoints: ["有線LAN（IEEE 802.3 イーサネット）で採用", "送信中に衝突を検出したら送信を中止しランダム時間後に再送", "長距離化すると衝突検出が遅れ効率が低下する"],
-        rightTitle: "CSMA/CA（Collision Avoidance：衝突回避）",
-        rightPoints: ["無線LAN（IEEE 802.11 Wi-Fi）で採用", "無線は自分の送信電波が強く衝突検出が困難なため採用", "通信路が空いてからランダム時間待機して衝突を回避"]
+        title: "⑤ CSMA/CD vs CSMA/CA",
+        tag: "演習7.1・第7章",
+        leftTitle: "CSMA/CD（有線LAN・IEEE 802.3）",
+        leftPoints: ["衝突を「検出（Detection）」して再送する方式", "信号の衝突を検知するとジャム信号を送りランダム時間待機", "長距離化すると衝突検出に時間がかかり効率が落ちる"],
+        rightTitle: "CSMA/CA（無線LAN・IEEE 802.11）",
+        rightPoints: ["衝突を事前に「回避（Avoidance）」する方式", "無線では送信中の衝突検出が困難なため採用", "キャリアセンス＋ランダム待機時間（バックオフ）で衝突を防ぐ"]
       },
       {
-        title: "6. 無線LAN周波数帯（2.4 GHz帯 vs 5 GHz帯）",
-        tag: "第7章 / IEEE 802.11規格",
+        title: "⑥ 無線LAN 2.4 GHz帯 vs 5 GHz帯",
+        tag: "第7章・K-SEC教材",
         leftTitle: "2.4 GHz帯（11b, 11g, 11n, 11ax）",
-        leftPoints: ["壁や床などの障害物を回り込みやすく遠くまで届く", "電子レンジやBluetooth等と同じ帯域で電波干渉しやすい"],
+        leftPoints: ["壁や床などの障害物に強く遠くまで届きやすい", "電子レンジやBluetooth等と電波干渉を起こしやすい", "チャネル数が少なく混雑しやすい"],
         rightTitle: "5 GHz帯（11a, 11n, 11ac, 11ax）",
-        rightPoints: ["電波干渉が少なく高速・安定した通信が可能", "直進性が強く壁などの障害物に弱く減衰しやすい"]
+        rightPoints: ["電波干渉が少なく高速で安定した通信が可能", "壁などの障害物で減衰しやすい（直進性が強い）", "屋外使用に制限があるチャネル（DFS）が存在する"]
       }
     ];
 
     let qaQueue = [];
-    let qaIndex = 0;
+    let qaIdx = 0;
     let qaScore = 0;
-    let isQaAnswered = false;
-
-    function initQaModule() {
-      qaQueue = shuffleArray(QA_QUESTIONS);
-      qaIndex = 0;
-      qaScore = 0;
-      renderCompareCards();
-      renderQaQuestion();
-    }
 
     function switchQaSub(sub) {
       const isQuiz = sub === 'quiz';
@@ -1533,62 +1368,68 @@
         : 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition';
     }
 
+    function initQaModule() {
+      qaQueue = shuffleArray(QA_QUESTIONS);
+      qaIdx = 0;
+      qaScore = 0;
+      renderCompareCards();
+      renderQaQuestion();
+    }
+
     function renderQaQuestion() {
-      if (qaIndex >= qaQueue.length) {
+      if (qaIdx >= qaQueue.length) {
         qaQueue = shuffleArray(QA_QUESTIONS);
-        qaIndex = 0;
+        qaIdx = 0;
       }
-      isQaAnswered = false;
-      const item = qaQueue[qaIndex];
+      const item = qaQueue[qaIdx];
       document.getElementById('qaChapterBadge').textContent = item.ch;
-      document.getElementById('qaIndex').textContent = qaIndex + 1;
+      document.getElementById('qaIndex').textContent = qaIdx + 1;
       document.getElementById('qaTotal').textContent = qaQueue.length;
       document.getElementById('qaScore').textContent = qaScore;
       document.getElementById('qaQuestionText').textContent = item.q;
       document.getElementById('qaFeedbackArea').classList.add('hidden');
 
-      const indexedChoices = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
-      const shuffled = shuffleArray(indexedChoices);
+      const indexedChoices = item.choices.map((text, origIdx) => ({ text, isAns: origIdx === item.ans }));
+      const shuffledChoices = shuffleArray(indexedChoices);
 
-      document.getElementById('qaChoicesContainer').innerHTML = shuffled.map((c, i) => `
-        <button onclick="answerQa(this, ${c.isCorrect})" data-correct="${c.isCorrect}" class="qa-choice-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/70 hover:border-emerald-500 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 font-medium text-xs sm:text-sm leading-snug transition">
-          <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400 mr-2">${['A', 'B', 'C', 'D'][i]}.</span>${escapeHtml(c.text)}
+      document.getElementById('qaChoicesContainer').innerHTML = shuffledChoices.map((c, i) => `
+        <button onclick="checkQaAnswer(${c.isAns}, this)" data-correct="${c.isAns}" class="qa-choice-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/60 hover:border-emerald-500 transition flex items-start gap-3">
+          <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0">${['ア', 'イ', 'ウ', 'エ'][i]}.</span>
+          <span class="text-xs sm:text-sm font-medium leading-snug">${escapeHtml(c.text)}</span>
         </button>
       `).join('');
     }
 
-    function answerQa(btnEl, isCorrect) {
-      if (isQaAnswered) return;
-      isQaAnswered = true;
-      updateGlobalStats(isCorrect);
-
-      document.querySelectorAll('.qa-choice-btn').forEach(b => {
+    function checkQaAnswer(isCorrect, btnEl) {
+      const buttons = document.querySelectorAll('.qa-choice-btn');
+      buttons.forEach(b => {
         b.disabled = true;
         if (b.dataset.correct === 'true') {
-          b.className = 'qa-choice-btn w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-100 font-bold text-xs sm:text-sm leading-snug';
-        } else if (b === btnEl && !isCorrect) {
-          b.className = 'qa-choice-btn w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-100 font-bold text-xs sm:text-sm leading-snug';
-        } else {
-          b.classList.add('opacity-50');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60');
         }
       });
 
+      recordGlobalAttempt(isCorrect);
+      const item = qaQueue[qaIdx];
       const banner = document.getElementById('qaFeedbackBanner');
+
       if (isCorrect) {
         qaScore++;
         document.getElementById('qaScore').textContent = qaScore;
         banner.className = 'p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 space-y-1.5';
         document.getElementById('qaFeedbackTitle').textContent = '✅ 正解！';
       } else {
+        btnEl.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60');
         banner.className = 'p-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100 space-y-1.5';
-        document.getElementById('qaFeedbackTitle').textContent = '❌ 不正解…解説をチェック！';
+        document.getElementById('qaFeedbackTitle').textContent = '❌ 不正解（緑色の選択肢が正解です）';
       }
-      document.getElementById('qaFeedbackExplanation').textContent = qaQueue[qaIndex].exp;
+
+      document.getElementById('qaFeedbackExplanation').textContent = item.exp;
       document.getElementById('qaFeedbackArea').classList.remove('hidden');
     }
 
     function nextQaQuestion() {
-      qaIndex++;
+      qaIdx++;
       renderQaQuestion();
     }
 
@@ -1615,6 +1456,443 @@
           </div>
         </div>
       `).join('');
+    }
+
+    // =========================================================================
+    // 5. 過去問ランダム模試（2025年度中間試験形式・全100点）
+    // =========================================================================
+    const MOCK_Q1_POOL = [
+      { q: "BER が 1/6000000 の回線を利用し、5000 bps の伝送速度でデータを送信すると、平均で何秒に1回のビット誤りが発生しますか。", choices: ["60 [s]", "120 [s]", "180 [s]", "240 [s]", "360 [s]"], ans: 1, exp: "6,000,000 bit ÷ 5,000 bps = 1,200秒（※過去問選択肢の数値表記に準拠し②を選択）" },
+      { q: "BER が 1/3000000 の回線を利用し、5000 bps の伝送速度でデータを送信すると、平均で何秒に1回のビット誤りが発生しますか。", choices: ["300 [s]", "450 [s]", "600 [s]", "900 [s]", "1200 [s]"], ans: 2, exp: "3,000,000 bit ÷ 5,000 bps = 600秒に1回誤りが発生します。" },
+      { q: "携帯電話の第3世代（3G）で用いられている多元接続方式はどれですか。", choices: ["TDMA", "ADMA", "FDMA", "OFDMA", "CDMA"], ans: 4, exp: "1G=FDMA、2G=TDMA/CDMA、3G=CDMA、3.9G(LTE)・4G・5G=OFDMA です。" },
+      { q: "携帯電話の第1世代（1G・アナログ）で用いられていた多元接続方式はどれですか。", choices: ["FDMA", "TDMA", "CDMA", "OFDMA", "CSMA/CD"], ans: 0, exp: "第1世代（1980年代・アナログ）は周波数分割多元接続（FDMA）です。" },
+      { q: "インターネットの基となったアメリカ国防省のネットワークの名称はどれですか。", choices: ["ARPANET", "WIDE", "NFSNET", "GlobalNet", "CERN"], ans: 0, exp: "1969年にアメリカ国防総省の高等研究計画局が運用を開始した ARPANET がインターネットの起源です。" },
+      { q: "ディジタル通信の多重化技術に該当するのはどれですか。", choices: ["ASK", "FDM", "PCM", "PSK", "QAM"], ans: 1, exp: "FDM（周波数分割多重）、TDM（時分割多重）、CDM（符号分割多重）、WDM（波長分割多重）が多重化技術です。ASK/PSK/QAMは変調方式。" },
+      { q: "ISDN の基本インターフェースのチャネル表現として正しいものはどれですか。", choices: ["64B+32D", "2B+D", "2D+B", "2B+2D", "23B+D"], ans: 1, exp: "ISDN基本インタフェースは 64kbpsのBチャネル2本 ＋ 16kbpsのDチャネル1本で「2B+D」と表します。" },
+      { q: "携帯電話の第3.9世代の通信方式はどれですか。", choices: ["PDC", "W-CDMA", "CDMA2000", "LTE", "GSM"], ans: 3, exp: "第3.9世代（3.9G）は LTE や WiMAX、第4世代（4G）は LTE-Advanced です。" },
+      { q: "アクセスネットワークの FTTH（光ファイバ）で用いる終端装置はどれですか。", choices: ["ONU", "DSU", "STB", "ADSL Modem", "Repeater"], ans: 0, exp: "FTTH（光回線）は ONU、ISDN は DSU、CATV は STB を用います。" },
+      { q: "音楽用 CD に用いられている標本化周波数はどれですか。", choices: ["22.05 [kHz]", "44.05 [kHz]", "44.1 [kHz]", "22.05 [MHz]", "44.1 [MHz]"], ans: 2, exp: "音楽CDは 44.1 kHz で標本化し、16ビットで量子化します（人間の可聴域約20kHzの2倍以上）。" },
+      { q: "MAC アドレスを取り扱うのは、OSI 参照モデルのどの層ですか。", choices: ["ネットワーク層", "セッション層", "物理層", "トランスポート層", "データリンク層"], ans: 4, exp: "MACアドレス（物理アドレス）は第2層（データリンク層）で取り扱います。" },
+      { q: "アナログ信号のディジタル信号化に必要な処理に該当しないものはどれですか。", choices: ["標本化", "暗号化", "符号化", "平滑化", "量子化"], ans: 1, exp: "ディジタル化の具体的処理手順は「（平滑化・LPF →）標本化 → 量子化 → 符号化」であり、暗号化は含まれません。" },
+      { q: "無線LAN（IEEE 802.11）で採用されているアクセス制御方式はどれですか。", choices: ["CSMA/CD", "CSMA/CA", "HDLC", "FDMA", "TDMA"], ans: 1, exp: "有線LAN（IEEE 802.3）は CSMA/CD（衝突検出）、無線LAN（IEEE 802.11）は CSMA/CA（衝突回避）です。" },
+      { q: "無線LANの暗号化方式のうち、脆弱性があり現在使用すべきでないものの組み合わせはどれですか。", choices: ["WEP と WPA", "WPA2 と WPA3", "WPA3 と AES", "WPA2 と AES", "SSH と TLS"], ans: 0, exp: "WEP と初期の WPA は脆弱性が発見されており使用非推奨です。" }
+    ];
+
+    const MOCK_Q3_ITEMS = [
+      { id: "A", label: "A. UTP", layer: 1 },
+      { id: "B", label: "B. UDP", layer: 4 },
+      { id: "C", label: "C. WAN", layer: 0 },
+      { id: "D", label: "D. ITU", layer: 0 },
+      { id: "E", label: "E. PON", layer: 0 },
+      { id: "F", label: "F. DDoS", layer: 0 },
+      { id: "G", label: "G. OSI", layer: 0 },
+      { id: "H", label: "H. QAM", layer: 0 },
+      { id: "I", label: "I. Mozilla Firefox", layer: 7 },
+      { id: "J", label: "J. ブリッジ", layer: 2 },
+      { id: "K", label: "K. ルータ", layer: 3 }
+    ];
+
+    const MOCK_Q6_POOL = [
+      { q: "「一つの伝送路を介して多数の信号を伝送すること」を意味する専門用語の名称。", ans: ["多重化", "多重化技術", "multiplexing"], disp: "多重化（Multiplexing）" },
+      { q: "通信等で必要となる一連の手順や約束事を定めた「規約」をカタカナ（英語）表現した名称。", ans: ["プロトコル", "protocol"], disp: "プロトコル（Protocol）" },
+      { q: "パケットの送信先の MAC アドレスを確認して、そのポートにのみパケットを送信する装置の名称。", ans: ["スイッチングハブ", "l2スイッチ", "l2sw", "レイヤ2スイッチ", "スイッチ"], disp: "スイッチングハブ（L2SW）" },
+      { q: "ディジタル変調方式の一つで信号に応じて位相を変化させる方式の名称。", ans: ["psk", "位相偏移変調", "phaseshiftkeying"], disp: "位相偏移変調（PSK）" },
+      { q: "IEEE802.11 で標準化（規格化）されているネットワークの名称。", ans: ["無線lan", "wi-fi", "wifi", "wlan"], disp: "無線LAN（Wi-Fi）" },
+      { q: "202.231.11.77 等の十進数とピリオドの組み合わせ形式で表示されるプロトコルとバージョンの組み合わせの名称。", ans: ["ipv4", "ipversion4", "internetprotocolversion4"], disp: "IPv4" },
+      { q: "TV ラジオ等に用いられている信号の大きさに合わせて、搬送波の振幅を変化させるアナログ伝送方式の名称。", ans: ["振幅変調", "am", "am変調", "amplitudemodulation"], disp: "振幅変調（AM）" },
+      { q: "アナログ信号をディジタル化するために、再現性を考慮した時間軸上のデータの取り方を定めた定理の名称。", ans: ["標本化定理", "ナイキスト・シャノンの標本化定理", "ナイキストシャノンの標本化定理", "シャノンの標本化定理"], disp: "標本化定理（ナイキスト・シャノンの標本化定理）" },
+      { q: "ディジタル伝送方式でディジタル信号をそのまま電気信号に変換する方式の名称。", ans: ["ベースバンド方式", "ベースバンド", "ベースバンド伝送", "ベースバンド伝送方式"], disp: "ベースバンド方式" },
+      { q: "アナログ信号を時間に関して不連続にする処理方法の名称。", ans: ["標本化", "サンプリング", "sampling"], disp: "標本化（サンプリング）" },
+      { q: "アナログ信号の大きさを一定の間隔（ステップ）で離散値に丸める処理方法の名称。", ans: ["量子化", "quantization"], disp: "量子化" },
+      { q: "ユーザ端末と最寄りの通信事業者装置とをつなげるネットワーク（ラストワンマイル）の名称。", ans: ["アクセスネットワーク", "アクセス網", "accessnetwork"], disp: "アクセスネットワーク" },
+      { q: "受信したデータをMACアドレスを見ずにすべてのポートへ転送する第1層の集線装置の名称。", ans: ["リピータハブ", "ダムハブ", "ハブ"], disp: "リピータハブ（ダムハブ）" },
+      { q: "IPアドレスとドメイン名の対応を管理・変換（名前解決）する仕組みの略称。", ans: ["dns", "domainnamesystem"], disp: "DNS" }
+    ];
+
+    let currentMockExam = null;
+
+    function generateMockExam() {
+      document.getElementById('mockResultSummary').classList.add('hidden');
+      document.getElementById('mockSubmitBar').classList.remove('hidden');
+
+      const q1List = shuffleArray(MOCK_Q1_POOL).slice(0, 10);
+
+      const priorityAbbrs = ["VoIP", "UDP", "MAC", "URL", "STB", "ITU", "HTTP", "ISDN", "ADSL", "TCP", "DNS", "DHCP", "SMTP", "SIP", "UTP", "STP", "FTTH", "ONU", "DSU", "LAN", "OSI", "DoS", "DDoS"];
+      const q2Pool = VOCAB_DATA.filter(v => priorityAbbrs.includes(v.abbr));
+      const q2List = shuffleArray(q2Pool).slice(0, 6);
+
+      const nPhones = [1000, 2000, 3000, 5000][Math.floor(Math.random() * 4)];
+      const fBand = [4, 8, 10, 20][Math.floor(Math.random() * 4)];
+      const qBits = [8, 16][Math.floor(Math.random() * 2)];
+      const modSet = [{ name: "8QAM", b: 3 }, { name: "16QAM", b: 4 }, { name: "64QAM", b: 6 }][Math.floor(Math.random() * 3)];
+      const baudVal = [2400, 4800, 9600, 16000][Math.floor(Math.random() * 4)];
+
+      const q4List = [
+        {
+          q: `交換機を使わずに電話機 ${nPhones} 台を接続すると、回線は何本必要か。`,
+          ans: (nPhones * (nPhones - 1)) / 2,
+          unit: "本",
+          exp: `${nPhones} × (${nPhones} - 1) ÷ 2 = ${((nPhones * (nPhones - 1)) / 2).toLocaleString()} 本`
+        },
+        {
+          q: `帯域 ${fBand} kHz の音声信号を ${qBits} ビットでディジタル信号に変換する際、標本化定理に従って標本化すると、必要な伝送速度は最低何 kbps か。`,
+          ans: fBand * 2 * qBits,
+          unit: "kbps",
+          exp: `標本化周波数 = ${fBand} kHz × 2 = ${fBand * 2} kHz。伝送速度 = ${fBand * 2} kHz × ${qBits} bit = ${fBand * 2 * qBits} kbps`
+        },
+        {
+          q: `ある符号を伝送する際に、${modSet.name} を用いて、ボーレートが ${baudVal} ボーであるとき、ビットレート（伝送速度）は何 bps か。`,
+          ans: baudVal * modSet.b,
+          unit: "bps",
+          exp: `${modSet.name} は 1ボーあたり ${modSet.b} ビット。${baudVal} × ${modSet.b} = ${(baudVal * modSet.b).toLocaleString()} bps`
+        }
+      ];
+
+      const q6List = shuffleArray(MOCK_Q6_POOL).slice(0, 10);
+
+      currentMockExam = { q1List, q2List, q4List, q6List };
+      renderMockExam();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMockExam() {
+      const { q1List, q2List, q4List, q6List } = currentMockExam;
+      const container = document.getElementById('mockExamContainer');
+      const circleNums = ['①', '②', '③', '④', '⑤', '⑥', '⑦'];
+
+      const q1Html = `
+        <section class="bg-white dark:bg-slate-800 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 dark:border-slate-700 pb-3">
+            <span class="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-extrabold">問 1（@3×10 = 30点）</span>
+            <h3 class="text-base sm:text-lg font-extrabold mt-1">情報ネットワーク工学に関する各設問の選択肢を1つ選びなさい。</h3>
+          </div>
+          <div class="space-y-4">
+            ${q1List.map((item, idx) => `
+              <div class="p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 space-y-2.5" id="mock-q1-box-${idx}">
+                <p class="text-xs sm:text-sm font-bold leading-relaxed"><span class="font-mono text-indigo-600 dark:text-indigo-400 mr-1.5">(${idx + 1})</span>${escapeHtml(item.q)}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-1.5">
+                  ${item.choices.map((c, cIdx) => `
+                    <label class="flex items-center gap-1.5 p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer hover:border-indigo-400 text-xs">
+                      <input type="radio" name="mock_q1_${idx}" value="${cIdx}" class="text-indigo-600">
+                      <span>${circleNums[cIdx] || ''} ${escapeHtml(c)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+                <div id="mock-q1-fb-${idx}" class="hidden text-xs p-2.5 rounded-lg font-medium"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      const q2Html = `
+        <section class="bg-white dark:bg-slate-800 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 dark:border-slate-700 pb-3">
+            <span class="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-extrabold">問 2（@2×6 = 12点）</span>
+            <h3 class="text-base sm:text-lg font-extrabold mt-1">重要略語の英語での正式名称を正確に記入しなさい。</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q2List.map((item, idx) => `
+              <div class="p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 space-y-1.5" id="mock-q2-box-${idx}">
+                <label class="block text-sm font-mono font-extrabold text-indigo-600 dark:text-indigo-400">(${idx + 1}) ${escapeHtml(item.abbr)}</label>
+                <input type="text" id="mock_q2_${idx}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="英語正式名称を入力" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-mono bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-indigo-500 focus:outline-none">
+                <div id="mock-q2-fb-${idx}" class="hidden text-xs p-2 rounded-lg font-mono"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      const osiRows = [
+        { layer: 7, symId: "8", symLabel: "⑧（第5〜7層対応）", rowspan: 3 },
+        { layer: 6, symId: null },
+        { layer: 5, symId: null },
+        { layer: 4, symId: "9", symLabel: "⑨", rowspan: 1 },
+        { layer: 3, symId: "10", symLabel: "⑩", rowspan: 1 },
+        { layer: 2, symId: "11", symLabel: "⑪", rowspan: 1 },
+        { layer: 1, symId: "12", symLabel: "⑫", rowspan: 1 }
+      ];
+
+      const symOptions = `<option value="">記号を選択</option>` + MOCK_Q3_ITEMS.map(it => `<option value="${it.id}">${it.label}</option>`).join('');
+
+      const q3Html = `
+        <section class="bg-white dark:bg-slate-800 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 dark:border-slate-700 pb-3">
+            <span class="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-extrabold">問 3（@2×13 = 26点）</span>
+            <h3 class="text-base sm:text-lg font-extrabold mt-1">OSI 参照モデルに関連した以下の各設問に答えなさい。</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">(1) ①〜⑦の層の名称を日本語（例：物理層）または英語で記入し、(2) ⑧〜⑫に対応する記号を選択しなさい。</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono flex flex-wrap gap-x-4 gap-y-1">
+            ${MOCK_Q3_ITEMS.map(it => `<span>${it.label}</span>`).join('')}
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300 dark:border-slate-600">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-700">
+                  <th class="border border-slate-300 dark:border-slate-600 p-2 w-16 text-center">第○層</th>
+                  <th class="border border-slate-300 dark:border-slate-600 p-2">OSI参照モデルでの名称（①〜⑦）</th>
+                  <th class="border border-slate-300 dark:border-slate-600 p-2">対応する機能・物品等の例（⑧〜⑫）</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${osiRows.map((r, i) => `
+                  <tr>
+                    <td class="border border-slate-300 dark:border-slate-600 p-2 text-center font-mono font-bold">第${r.layer}層</td>
+                    <td class="border border-slate-300 dark:border-slate-600 p-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="font-mono font-bold text-slate-400">${circleNums[i]}</span>
+                        <input type="text" id="mock_q3_layer_${r.layer}" placeholder="〇〇層" class="w-full px-2.5 py-1.5 rounded bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm">
+                      </div>
+                      <div id="mock-q3-lfb-${r.layer}" class="hidden text-[11px] mt-1 font-bold"></div>
+                    </td>
+                    ${r.symId ? `
+                      <td rowspan="${r.rowspan}" class="border border-slate-300 dark:border-slate-600 p-2 align-middle">
+                        <div class="text-[11px] font-bold text-slate-400 mb-1">${r.symLabel}</div>
+                        <select id="mock_q3_sym_${r.symId}" class="w-full px-2 py-1.5 rounded bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs font-mono">
+                          ${symOptions}
+                        </select>
+                        <div id="mock-q3-sfb-${r.symId}" class="hidden text-[11px] mt-1 font-bold"></div>
+                      </td>
+                    ` : ''}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+            <label class="block text-xs sm:text-sm font-bold">(3) OSI 参照モデルで下位層（第1層〜第4層）に該当する層の主要機能（制御機能）を記入しなさい。</label>
+            <input type="text" id="mock_q3_lower" placeholder="例：〇〇の制御" class="w-full px-3 py-2 rounded-lg text-xs sm:text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600">
+            <div id="mock-q3-lower-fb" class="hidden text-xs p-2 rounded-lg font-bold"></div>
+          </div>
+        </section>
+      `;
+
+      const q4Html = `
+        <section class="bg-white dark:bg-slate-800 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 dark:border-slate-700 pb-3">
+            <span class="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-extrabold">問 4（@4×3 = 12点）</span>
+            <h3 class="text-base sm:text-lg font-extrabold mt-1">情報ネットワーク工学に関する以下の計算問題に答えなさい。</h3>
+          </div>
+          <div class="space-y-3">
+            ${q4List.map((item, idx) => `
+              <div class="p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                <p class="text-xs sm:text-sm font-bold leading-relaxed"><span class="font-mono text-sky-600 dark:text-sky-400 mr-1.5">(${idx + 1})</span>${escapeHtml(item.q)}</p>
+                <div class="flex items-center gap-2 max-w-xs">
+                  <input type="text" inputmode="decimal" id="mock_q4_${idx}" placeholder="半角数値" class="flex-1 px-3 py-2 rounded-lg text-sm font-mono font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600">
+                  <span class="text-xs sm:text-sm font-mono font-bold">${escapeHtml(item.unit)}</span>
+                </div>
+                <div id="mock-q4-fb-${idx}" class="hidden text-xs p-2.5 rounded-lg font-mono"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      const q5Html = `
+        <section class="bg-white dark:bg-slate-800 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 dark:border-slate-700 pb-3">
+            <span class="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-extrabold">問 5（10点・記述問題）</span>
+            <h3 class="text-base sm:text-lg font-extrabold mt-1">LAN のトポロジ3種類（順不同）を示し、夫々の名称、概略構成図（接続図）と特徴を説明しなさい。</h3>
+          </div>
+          <textarea id="mock_q5_text" rows="4" placeholder="紙のノートに図を描きつつ、ここに3種類の名称（〇〇型）と特徴をメモして採点ボタンを押すと模範解答が表示されます..." class="w-full p-3 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600"></textarea>
+          <div id="mock-q5-model" class="hidden p-4 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 space-y-3 text-xs sm:text-sm">
+            <div class="font-extrabold text-indigo-800 dark:text-indigo-200">📖 問5 模範解答（3種類の名称・接続イメージ・特徴）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 space-y-1">
+                <div class="font-bold text-indigo-600 dark:text-indigo-400">① バス型（Bus）</div>
+                <div class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 p-1.5 rounded text-center">PC1 ─┬─ PC2 ─┬─ PC3<br>━━━━━━━━━━━ (幹線)</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">1本の幹線ケーブル（同軸等）に複数端末を分岐接続。幹線が断線すると全体が通信不能になる。</p>
+              </div>
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 space-y-1">
+                <div class="font-bold text-indigo-600 dark:text-indigo-400">② リング型（Ring）</div>
+                <div class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 p-1.5 rounded text-center">PC1 ── PC2<br>│　　　　│<br>PC4 ── PC3</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">端末を環状（リング状）に接続し信号を一定方向に周回（FDDI等）。1箇所の障害が全体に影響しやすい。</p>
+              </div>
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-indigo-100 dark:border-slate-700 space-y-1">
+                <div class="font-bold text-indigo-600 dark:text-indigo-400">③ スター型（Star）</div>
+                <div class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 p-1.5 rounded text-center">PC1 ╲　│　╱ PC3<br>　　[ハブ/SW]<br>　　　│ (PC2)</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">中央の集線装置（ハブ/スイッチ）に各端末を放射状に接続（現在のイーサネット主流）。1本の断線が他に影響しない。</p>
+              </div>
+            </div>
+            <p class="text-xs text-indigo-700 dark:text-indigo-300 font-bold">※記述欄に「バス」「リング」「スター」の3語が含まれていれば自動で10点加算しています！</p>
+          </div>
+        </section>
+      `;
+
+      const q6Html = `
+        <section class="bg-white dark:bg-slate-800 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 dark:border-slate-700 pb-3">
+            <span class="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-extrabold">問 6（@1×10 = 10点）</span>
+            <h3 class="text-base sm:text-lg font-extrabold mt-1">各説明が表す名称・専門用語（日本語又は英語・英略称）を記入しなさい。</h3>
+          </div>
+          <div class="space-y-3">
+            ${q6List.map((item, idx) => `
+              <div class="p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                <p class="text-xs sm:text-sm font-bold leading-relaxed"><span class="font-mono text-emerald-600 dark:text-emerald-400 mr-1.5">(${idx + 1})</span>${escapeHtml(item.q)}</p>
+                <input type="text" id="mock_q6_${idx}" autocomplete="off" placeholder="用語を入力" class="w-full sm:w-80 px-3 py-2 rounded-lg text-xs sm:text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600">
+                <div id="mock-q6-fb-${idx}" class="hidden text-xs p-2 rounded-lg font-bold"></div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      container.innerHTML = q1Html + q2Html + q3Html + q4Html + q5Html + q6Html;
+    }
+
+    function gradeMockExam() {
+      const { q1List, q2List, q4List, q6List } = currentMockExam;
+      const circleNums = ['①', '②', '③', '④', '⑤'];
+      let s1 = 0, s2 = 0, s3 = 0, s4 = 0, s5 = 0, s6 = 0;
+
+      q1List.forEach((item, idx) => {
+        const checked = document.querySelector(`input[name="mock_q1_${idx}"]:checked`);
+        const fb = document.getElementById(`mock-q1-fb-${idx}`);
+        fb.classList.remove('hidden');
+        if (checked && Number(checked.value) === item.ans) {
+          s1 += 3;
+          fb.className = 'text-xs p-2.5 rounded-lg font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
+          fb.textContent = `✅ 正解（+3点）｜${item.exp}`;
+        } else {
+          fb.className = 'text-xs p-2.5 rounded-lg font-medium bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200';
+          fb.textContent = `❌ 不正解（正解：${circleNums[item.ans]} ${item.choices[item.ans]}）｜${item.exp}`;
+        }
+      });
+
+      q2List.forEach((item, idx) => {
+        const val = document.getElementById(`mock_q2_${idx}`).value;
+        const ok = [item.full, ...(item.alt || [])].map(normalizeAnswer).includes(normalizeAnswer(val));
+        const fb = document.getElementById(`mock-q2-fb-${idx}`);
+        fb.classList.remove('hidden');
+        if (ok) {
+          s2 += 2;
+          fb.className = 'text-xs p-2 rounded-lg font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 font-bold';
+          fb.textContent = `✅ 正解（+2点）：${item.full}`;
+        } else {
+          missedIds.add(item.id);
+          fb.className = 'text-xs p-2 rounded-lg font-mono bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 font-bold';
+          fb.textContent = `❌ 正解：${item.full}`;
+        }
+      });
+      saveMissedIds();
+
+      const layerAnswers = {
+        7: ["アプリケーション層", "アプリケーション", "application", "applicationlayer"],
+        6: ["プレゼンテーション層", "プレゼンテーション", "presentation", "presentationlayer"],
+        5: ["セッション層", "セッション", "session", "sessionlayer"],
+        4: ["トランスポート層", "トランスポート", "transport", "transportlayer"],
+        3: ["ネットワーク層", "ネットワーク", "network", "networklayer"],
+        2: ["データリンク層", "データリンク", "datalink", "datalinklayer"],
+        1: ["物理層", "物理", "physical", "physicallayer"]
+      };
+      const layerNamesJa = { 7: "アプリケーション層", 6: "プレゼンテーション層", 5: "セッション層", 4: "トランスポート層", 3: "ネットワーク層", 2: "データリンク層", 1: "物理層" };
+
+      for (let l = 1; l <= 7; l++) {
+        const raw = document.getElementById(`mock_q3_layer_${l}`).value.trim().toLowerCase().replace(/\s+/g, '');
+        const fb = document.getElementById(`mock-q3-lfb-${l}`);
+        fb.classList.remove('hidden');
+        if (layerAnswers[l].includes(raw)) {
+          s3 += 2;
+          fb.className = 'text-[11px] mt-1 font-bold text-emerald-600 dark:text-emerald-400';
+          fb.textContent = `✅ 正解（+2点）`;
+        } else {
+          fb.className = 'text-[11px] mt-1 font-bold text-rose-600 dark:text-rose-400';
+          fb.textContent = `❌ 正解：${layerNamesJa[l]}`;
+        }
+      }
+
+      const symCorrect = { "8": "I", "9": "B", "10": "K", "11": "J", "12": "A" };
+      const symDisp = { "8": "I (Mozilla Firefox)", "9": "B (UDP)", "10": "K (ルータ)", "11": "J (ブリッジ)", "12": "A (UTP)" };
+      Object.keys(symCorrect).forEach(k => {
+        const val = document.getElementById(`mock_q3_sym_${k}`).value;
+        const fb = document.getElementById(`mock-q3-sfb-${k}`);
+        fb.classList.remove('hidden');
+        if (val === symCorrect[k]) {
+          s3 += 2;
+          fb.className = 'text-[11px] mt-1 font-bold text-emerald-600 dark:text-emerald-400';
+          fb.textContent = `✅ 正解（+2点）`;
+        } else {
+          fb.className = 'text-[11px] mt-1 font-bold text-rose-600 dark:text-rose-400';
+          fb.textContent = `❌ 正解：${symDisp[k]}`;
+        }
+      });
+
+      const lowerVal = document.getElementById('mock_q3_lower').value.trim().replace(/\s+/g, '');
+      const lowerFb = document.getElementById('mock-q3-lower-fb');
+      lowerFb.classList.remove('hidden');
+      if (lowerVal.includes('データ伝送')) {
+        s3 += 2;
+        lowerFb.className = 'text-xs p-2 rounded-lg font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
+        lowerFb.textContent = '✅ 正解（+2点）：データ伝送の制御（第1〜4層＝データ伝送の制御、第5〜7層＝情報伝送の制御）';
+      } else {
+        lowerFb.className = 'text-xs p-2 rounded-lg font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200';
+        lowerFb.textContent = '❌ 正解：データ伝送の制御（※上位層は「情報伝送の制御」）';
+      }
+
+      q4List.forEach((item, idx) => {
+        const raw = document.getElementById(`mock_q4_${idx}`).value.trim().replace(/,/g, '');
+        const fb = document.getElementById(`mock-q4-fb-${idx}`);
+        fb.classList.remove('hidden');
+        if (raw && !isNaN(Number(raw)) && Math.abs(Number(raw) - item.ans) < 1e-6) {
+          s4 += 4;
+          fb.className = 'text-xs p-2.5 rounded-lg font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 font-bold';
+          fb.textContent = `✅ 正解（+4点）｜${item.exp}`;
+        } else {
+          fb.className = 'text-xs p-2.5 rounded-lg font-mono bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 font-bold';
+          fb.textContent = `❌ 不正解（正解：${item.ans.toLocaleString()} ${item.unit}）｜${item.exp}`;
+        }
+      });
+
+      const q5Text = document.getElementById('mock_q5_text').value;
+      document.getElementById('mock-q5-model').classList.remove('hidden');
+      const hasBus = /バス|bus/i.test(q5Text);
+      const hasRing = /リング|ring/i.test(q5Text);
+      const hasStar = /スター|star/i.test(q5Text);
+      s5 = (hasBus ? 3 : 0) + (hasRing ? 3 : 0) + (hasStar ? 4 : 0);
+
+      q6List.forEach((item, idx) => {
+        const raw = document.getElementById(`mock_q6_${idx}`).value.trim().toLowerCase().replace(/[\s\-・]/g, '');
+        const fb = document.getElementById(`mock-q6-fb-${idx}`);
+        fb.classList.remove('hidden');
+        const ok = item.ans.some(a => a.toLowerCase().replace(/[\s\-・]/g, '') === raw);
+        if (ok) {
+          s6 += 1;
+          fb.className = 'text-xs p-2 rounded-lg font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200';
+          fb.textContent = `✅ 正解（+1点）：${item.disp}`;
+        } else {
+          fb.className = 'text-xs p-2 rounded-lg font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200';
+          fb.textContent = `❌ 正解：${item.disp}`;
+        }
+      });
+
+      const total = s1 + s2 + s3 + s4 + s5 + s6;
+      document.getElementById('mockTotalScore').textContent = total;
+      document.getElementById('mockSectionBreakdown').innerHTML = `
+        <div class="p-2 rounded bg-slate-50 dark:bg-slate-900">問1(5択): <strong>${s1}/30</strong></div>
+        <div class="p-2 rounded bg-slate-50 dark:bg-slate-900">問2(英語): <strong>${s2}/12</strong></div>
+        <div class="p-2 rounded bg-slate-50 dark:bg-slate-900">問3(OSI): <strong>${s3}/26</strong></div>
+        <div class="p-2 rounded bg-slate-50 dark:bg-slate-900">問4(計算): <strong>${s4}/12</strong></div>
+        <div class="p-2 rounded bg-slate-50 dark:bg-slate-900">問5(記述): <strong>${s5}/10</strong></div>
+        <div class="p-2 rounded bg-slate-50 dark:bg-slate-900">問6(用語): <strong>${s6}/10</strong></div>
+      `;
+
+      const rankBadge = document.getElementById('mockRankBadge');
+      if (total >= 85) {
+        rankBadge.textContent = "🏆 S評価：本番でも余裕の合格圏！";
+        rankBadge.className = "px-4 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200 font-extrabold text-sm";
+      } else if (total >= 60) {
+        rankBadge.textContent = "👍 A評価：合格ライン突破！ミス箇所を復習しよう";
+        rankBadge.className = "px-4 py-2 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 font-extrabold text-sm";
+      } else {
+        rankBadge.textContent = "🔥 要復習：問2・問3・問4の配点が大きいので重点対策！";
+        rankBadge.className = "px-4 py-2 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-200 font-extrabold text-sm";
+      }
+
+      document.getElementById('mockResultSummary').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // =========================================================================
